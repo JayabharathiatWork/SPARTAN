@@ -1,0 +1,17 @@
+kind: TaskDialog
+modelDisplayName: Search for users (V2)
+modelDescription: "Looks up internal users in Entra "
+outputs:
+  - propertyName: @odata.nextLink
+
+  - propertyName: value
+
+action:
+  kind: InvokeConnectorTaskAction
+  connectionReference: copilots_header_e623f.shared_office365users.cfb28a9602d346f9a40fb44474646843
+  connectionProperties:
+    mode: Invoker
+
+  operationId: SearchUserV2
+
+outputMode: All

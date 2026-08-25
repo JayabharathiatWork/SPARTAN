@@ -1,0 +1,8 @@
+kind: TaskDialog
+modelDisplayName: SPARTAN 3rd party triage
+modelDescription: Third Party request triage agent
+action:
+  kind: InvokeConnectedAgentTaskAction
+  botSchemaName: copilots_header_2c1c6
+  historyType:
+    kind: NoHistory

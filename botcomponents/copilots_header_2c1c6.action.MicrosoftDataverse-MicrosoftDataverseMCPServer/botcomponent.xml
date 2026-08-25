@@ -1,0 +1,10 @@
+<botcomponent schemaname="copilots_header_2c1c6.action.MicrosoftDataverse-MicrosoftDataverseMCPServer">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>Microsoft Dataverse - Microsoft Dataverse MCP Server</name>
+  <parentbotid>
+    <schemaname>copilots_header_2c1c6</schemaname>
+  </parentbotid>
+  <statecode>1</statecode>
+  <statuscode>2</statuscode>
+</botcomponent>

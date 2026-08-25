@@ -1,0 +1,5 @@
+kind: KnowledgeSourceConfiguration
+source:
+  kind: DataverseStructuredSearchSource
+  triggerCondition: true
+  skillConfiguration: sac_app_assessments_tpa_ToLvwGCPcBdLY6aLbwzoI

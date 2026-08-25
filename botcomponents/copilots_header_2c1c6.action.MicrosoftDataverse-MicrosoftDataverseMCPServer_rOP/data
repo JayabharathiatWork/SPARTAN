@@ -1,0 +1,24 @@
+kind: TaskDialog
+modelDisplayName: Microsoft Dataverse MCP Server
+modelDescription: Provides Remote MCP Server access to Dataverse
+action:
+  kind: InvokeExternalAgentTaskAction
+  connectionReference: copilots_header_2c1c6.shared_commondataserviceforapps.shared-commondataser-d3b707f7-676c-4470-b902-4fa991690f1e
+  connectionProperties:
+    mode: Invoker
+
+  operationDetails:
+    kind: ModelContextProtocolMetadata
+    operationId: InvokeMCP
+    tools:
+      kind: UseSpecificTools
+      tools:
+        - list_tables
+        - describe_table
+        - read_query
+        - create_record
+        - update_record
+        - delete_record
+        - search
+        - fetch
+        - list_apps

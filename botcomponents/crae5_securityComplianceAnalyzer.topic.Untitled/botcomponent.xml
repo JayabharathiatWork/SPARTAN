@@ -1,0 +1,10 @@
+<botcomponent schemaname="crae5_securityComplianceAnalyzer.topic.Untitled">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>Get files for assessment</name>
+  <parentbotid>
+    <schemaname>crae5_securityComplianceAnalyzer</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

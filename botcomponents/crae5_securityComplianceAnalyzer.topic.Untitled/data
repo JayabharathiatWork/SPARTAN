@@ -1,0 +1,82 @@
+kind: AdaptiveDialog
+modelDescription: This topic triggers when SharePoint file identifiers are in the message there will always be at least one but there can be 2. the identifiers will be for an answer file or an evidence file
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: InvokeConnectorAction
+      id: invokeConnectorAction_xa0dL8
+      input:
+        binding:
+          dataset: https://bupaau.sharepoint.com/sites/TechnologySecurityAdvisoryandConsult
+          id: |-
+            =With(
+                { s: System.LastMessage.Text },
+                Trim(
+                    First(
+                        Split(
+                            Last(Split(s, "Answers:")).Value,
+                            ","
+                        )
+                    ).Value
+                )
+            )
+
+      output:
+        kind: SingleVariableOutputBinding
+        variable: Global.Answers
+
+      connectionReference: crae5_securityComplianceAnalyzer.shared_sharepointonline.72dd64d344bf4762b490b93ff2b798cf
+      connectionProperties:
+        mode: Invoker
+
+      operationId: GetFileContent
+
+    - kind: BeginDialog
+      id: Q60L6j
+      displayName: Create Nist assessment
+      input:
+        binding:
+          Document_20input: =Global.Answers
+
+      dialog: crae5_securityComplianceAnalyzer.action.TPANistCSF2.0basedassessment
+
+    - kind: InvokeConnectorAction
+      id: invokeConnectorAction_SAN63r
+      input:
+        binding:
+          dataset: https://bupaau.sharepoint.com/sites/TechnologySecurityAdvisoryandConsult
+          id: |
+            =
+            With(
+                { s: System.LastMessage.Text },
+                Trim(
+                    Last(
+                        Split(
+                            s,
+                            "Evidence:"
+                        )
+                    ).Value
+                )
+            )
+
+      output:
+        kind: SingleVariableOutputBinding
+        variable: Global.Evidence
+
+      connectionReference: crae5_securityComplianceAnalyzer.shared_sharepointonline.72dd64d344bf4762b490b93ff2b798cf
+      connectionProperties:
+        mode: Invoker
+
+      operationId: GetFileContent
+
+    - kind: BeginDialog
+      id: 2opiLs
+      dialog: crae5_securityComplianceAnalyzer.action.TPAEvidenceDocumentClassificationandSummaryPrompt
+
+    - kind: EndDialog
+      id: QjsDkA
+
+inputType: {}
+outputType: {}

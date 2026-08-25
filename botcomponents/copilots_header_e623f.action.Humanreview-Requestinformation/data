@@ -1,0 +1,15 @@
+kind: TaskDialog
+modelDisplayName: Request information
+modelDescription: Sends a request with specified inputs to assigned humans. When the assignee responds, the responses can be used in the remaining workflow steps.
+outputs:
+  - propertyName: schema
+
+action:
+  kind: InvokeConnectorTaskAction
+  connectionReference: copilots_header_e623f.shared_advancedapprovals.318fd59807c444d096cb91e0aba1a866
+  connectionProperties:
+    mode: Invoker
+
+  operationId: RequestForInformation
+
+outputMode: All

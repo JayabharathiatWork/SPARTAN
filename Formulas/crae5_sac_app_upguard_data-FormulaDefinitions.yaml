@@ -1,0 +1,18 @@
+crae5_companytype: |-
+    =If(crae5_noemployees=Blank(),Blank(), If(
+        crae5_noemployees<5,
+        "Micro",
+        If(
+            And(
+                crae5_noemployees>=5,
+                crae5_noemployees<100),
+                "Small",
+                If(
+                    And(
+                        crae5_noemployees>=100,
+                        crae5_noemployees<500
+                        ),
+                        "Medium","Large"
+                        )
+                        )
+                        ))

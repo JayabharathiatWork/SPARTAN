@@ -1,0 +1,399 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_f2a6f"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "80cfbc70-b57b-4011-909f-32bae6c4e8db"
+          },
+          "type": "Request",
+          "kind": "PowerPages",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "Input": {
+                  "title": "Input",
+                  "type": "string",
+                  "description": "Stringified JSON payload from Power Pages portal",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "Input"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Parse_Input": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "08306642-5cf6-48bd-9e05-068e5284dcca"
+          },
+          "type": "Compose",
+          "inputs": "@json(triggerBody()['Input'])"
+        },
+        "Initialize_tpa_request_id": {
+          "runAfter": {
+            "Parse_Input": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1106ddca-9ad4-4a39-b099-8049cb8e26e2"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varTpaRequestId",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          }
+        },
+        "Initialize_contact_ids": {
+          "runAfter": {
+            "Initialize_tpa_request_id": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "cc2ab69b-a89b-4d35-89ed-db1bd63a8965"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "arrContactIds",
+                "type": "array",
+                "value": []
+              }
+            ]
+          }
+        },
+        "Condition_Existing_TPA": {
+          "actions": {
+            "Update_TPA_Record": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "2121e2e6-1c6a-4d83-b88f-0cd451d0271f"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "crae5_spn_core_tpa_requestses",
+                  "recordId": "@outputs('Parse_Input')?['existing_tpa_request_id']",
+                  "item/crae5_number": "@null",
+                  "item/crae5_ParentRequest@odata.bind": "@if(startsWith(string(outputs('Parse_Input')?['core_request_id']), '/'), outputs('Parse_Input')?['core_request_id'], concat('/crae5_spn_core_requestses(', outputs('Parse_Input')?['core_request_id'], ')'))",
+                  "item/crae5_requeststatus": "@coalesce(outputs('Parse_Input')?['tpa_request']?['crae5_requeststatus'],669290000)",
+                  "item/crae5_accessmethods": "@outputs('Parse_Input')?['tpa_request']?['crae5_accessmethods']",
+                  "item/crae5_accesstobupasystemsordata": "@outputs('Parse_Input')?['tpa_request']?['crae5_accesstobupasystemsordata']",
+                  "item/crae5_aiinvolvement": "@outputs('Parse_Input')?['tpa_request']?['crae5_aiinvolvement']",
+                  "item/crae5_aiusagedetails": "@outputs('Parse_Input')?['tpa_request']?['crae5_aiusagedetails']",
+                  "item/crae5_alternativeavailable": "@outputs('Parse_Input')?['tpa_request']?['crae5_alternativeavailable']",
+                  "item/crae5_crownjewelsupport": "@outputs('Parse_Input')?['tpa_request']?['crae5_crownjewelsupport']",
+                  "item/crae5_datageolocation": "@outputs('Parse_Input')?['tpa_request']?['crae5_datageolocation']",
+                  "item/crae5_datalocation": "@outputs('Parse_Input')?['tpa_request']?['crae5_datalocation']",
+                  "item/crae5_dataquantity": "@outputs('Parse_Input')?['tpa_request']?['crae5_dataquantity']",
+                  "item/crae5_datasubjects": "@outputs('Parse_Input')?['tpa_request']?['crae5_datasubjects']",
+                  "item/crae5_datatypes": "@outputs('Parse_Input')?['tpa_request']?['crae5_datatypes']",
+                  "item/crae5_embeddedprivilegedaccess": "@outputs('Parse_Input')?['tpa_request']?['crae5_embeddedprivilegedaccess']",
+                  "item/crae5_engagementmodel": "@outputs('Parse_Input')?['tpa_request']?['crae5_engagementmodel']",
+                  "item/crae5_failureimpact": "@outputs('Parse_Input')?['tpa_request']?['crae5_failureimpact']",
+                  "item/crae5_hardwareconnectivity": "@outputs('Parse_Input')?['tpa_request']?['crae5_hardwareconnectivity']",
+                  "item/crae5_newexisting": "@outputs('Parse_Input')?['tpa_request']?['crae5_newexisting']",
+                  "item/crae5_primarydomain": "@coalesce(outputs('Parse_Input')?['tpa_request']?['crae5_primarydomain'],'')",
+                  "item/crae5_privilegedadminaccess": "@outputs('Parse_Input')?['tpa_request']?['crae5_privilegedadminaccess']",
+                  "item/crae5_procurementreference": "@outputs('Parse_Input')?['tpa_request']?['crae5_procurementreference']",
+                  "item/crae5_servicedescription": "@coalesce(outputs('Parse_Input')?['tpa_request']?['crae5_servicedescription'],'')",
+                  "item/crae5_subcontractoruse": "@outputs('Parse_Input')?['tpa_request']?['crae5_subcontractoruse']",
+                  "item/crae5_usecase": "@outputs('Parse_Input')?['tpa_request']?['crae5_usecase']",
+                  "item/crae5_vendorcategory": "@outputs('Parse_Input')?['tpa_request']?['crae5_vendorcategory']",
+                  "item/crae5_vendorname": "@coalesce(outputs('Parse_Input')?['tpa_request']?['crae5_vendorname'],'')"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Set_TPA_Id_From_Existing": {
+              "runAfter": {
+                "Update_TPA_Record": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "4ee36f5c-a0f0-4ee0-ae72-bdbd87c84ff9"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "varTpaRequestId",
+                "value": "@outputs('Parse_Input')?['existing_tpa_request_id']"
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_contact_ids": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Create_TPA_Record": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "7116582e-b281-4cde-a693-70dc9ff06c88"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "CreateRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "crae5_spn_core_tpa_requestses",
+                    "item/crae5_number": "@null",
+                    "item/crae5_ParentRequest@odata.bind": "@if(startsWith(string(outputs('Parse_Input')?['core_request_id']), '/'), outputs('Parse_Input')?['core_request_id'], concat('/crae5_spn_core_requestses(', outputs('Parse_Input')?['core_request_id'], ')'))",
+                    "item/crae5_requeststatus": "@coalesce(outputs('Parse_Input')?['tpa_request']?['crae5_requeststatus'],669290000)",
+                    "item/crae5_accessmethods": "@outputs('Parse_Input')?['tpa_request']?['crae5_accessmethods']",
+                    "item/crae5_accesstobupasystemsordata": "@outputs('Parse_Input')?['tpa_request']?['crae5_accesstobupasystemsordata']",
+                    "item/crae5_aiinvolvement": "@outputs('Parse_Input')?['tpa_request']?['crae5_aiinvolvement']",
+                    "item/crae5_aiusagedetails": "@outputs('Parse_Input')?['tpa_request']?['crae5_aiusagedetails']",
+                    "item/crae5_alternativeavailable": "@outputs('Parse_Input')?['tpa_request']?['crae5_alternativeavailable']",
+                    "item/crae5_crownjewelsupport": "@outputs('Parse_Input')?['tpa_request']?['crae5_crownjewelsupport']",
+                    "item/crae5_datageolocation": "@outputs('Parse_Input')?['tpa_request']?['crae5_datageolocation']",
+                    "item/crae5_datalocation": "@outputs('Parse_Input')?['tpa_request']?['crae5_datalocation']",
+                    "item/crae5_dataquantity": "@outputs('Parse_Input')?['tpa_request']?['crae5_dataquantity']",
+                    "item/crae5_datasubjects": "@outputs('Parse_Input')?['tpa_request']?['crae5_datasubjects']",
+                    "item/crae5_datatypes": "@outputs('Parse_Input')?['tpa_request']?['crae5_datatypes']",
+                    "item/crae5_embeddedprivilegedaccess": "@outputs('Parse_Input')?['tpa_request']?['crae5_embeddedprivilegedaccess']",
+                    "item/crae5_engagementmodel": "@outputs('Parse_Input')?['tpa_request']?['crae5_engagementmodel']",
+                    "item/crae5_failureimpact": "@outputs('Parse_Input')?['tpa_request']?['crae5_failureimpact']",
+                    "item/crae5_hardwareconnectivity": "@outputs('Parse_Input')?['tpa_request']?['crae5_hardwareconnectivity']",
+                    "item/crae5_newexisting": "@outputs('Parse_Input')?['tpa_request']?['crae5_newexisting']",
+                    "item/crae5_primarydomain": "@coalesce(outputs('Parse_Input')?['tpa_request']?['crae5_primarydomain'],'')",
+                    "item/crae5_privilegedadminaccess": "@outputs('Parse_Input')?['tpa_request']?['crae5_privilegedadminaccess']",
+                    "item/crae5_procurementreference": "@outputs('Parse_Input')?['tpa_request']?['crae5_procurementreference']",
+                    "item/crae5_servicedescription": "@coalesce(outputs('Parse_Input')?['tpa_request']?['crae5_servicedescription'],'')",
+                    "item/crae5_subcontractoruse": "@outputs('Parse_Input')?['tpa_request']?['crae5_subcontractoruse']",
+                    "item/crae5_usecase": "@outputs('Parse_Input')?['tpa_request']?['crae5_usecase']",
+                    "item/crae5_vendorcategory": "@outputs('Parse_Input')?['tpa_request']?['crae5_vendorcategory']",
+                    "item/crae5_vendorname": "@coalesce(outputs('Parse_Input')?['tpa_request']?['crae5_vendorname'],'')"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Set_TPA_Id_From_Create": {
+                "runAfter": {
+                  "Create_TPA_Record": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "f0dc8f0e-6bbd-4f14-a929-cfc3f569bd66"
+                },
+                "type": "SetVariable",
+                "inputs": {
+                  "name": "varTpaRequestId",
+                  "value": "@coalesce(body('Create_TPA_Record')?['crae5_spn_core_tpa_requestsid'], body('Create_TPA_Record')?['_record_id'])"
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@coalesce(outputs('Parse_Input')?['existing_tpa_request_id'], '')",
+                    ""
+                  ]
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "08cbd057-1dcc-4263-aea9-b51f1b2bffbc"
+          },
+          "type": "If"
+        },
+        "For_each_contact": {
+          "foreach": "@coalesce(outputs('Parse_Input')?['contacts'], createArray())",
+          "actions": {
+            "Condition_Existing_Contact": {
+              "actions": {
+                "Update_Contact_Record": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "bab6b3b6-d3fb-490f-a6c9-7c1e26cf37fe"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "crae5_spn_core_third_party_contactses",
+                      "recordId": "@item()?['_contactId']",
+                      "item/crae5_contactfullname": "@coalesce(item()?['crae5_contactfullname'],'Third-party contact')",
+                      "item/crae5_contactactive": "@coalesce(item()?['crae5_contactactive'],true)",
+                      "item/crae5_contactnumber": "@coalesce(item()?['crae5_contactnumber'],'')",
+                      "item/crae5_emailaddress": "@coalesce(item()?['crae5_emailaddress'],'')",
+                      "item/crae5_firstname": "@coalesce(item()?['crae5_firstname'],'')",
+                      "item/crae5_lastname": "@coalesce(item()?['crae5_lastname'],'')",
+                      "item/crae5_TpaRequestId@odata.bind": "@if(startsWith(string(variables('varTpaRequestId')), '/'), variables('varTpaRequestId'), concat('/crae5_spn_core_tpa_requestses(', variables('varTpaRequestId'), ')'))"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Append_Existing_Contact_Id": {
+                  "runAfter": {
+                    "Update_Contact_Record": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "ffca0342-7731-4baa-b2cc-c8838aac2091"
+                  },
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "arrContactIds",
+                    "value": "@item()?['_contactId']"
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Create_Contact_Record": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "ad9c0a1e-93ad-4728-b5c7-9eac1b6a6c94"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "CreateRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "crae5_spn_core_third_party_contactses",
+                        "item/crae5_contactfullname": "@coalesce(item()?['crae5_contactfullname'],'Third-party contact')",
+                        "item/crae5_contactactive": true,
+                        "item/crae5_contactnumber": "@coalesce(item()?['crae5_contactnumber'],'')",
+                        "item/crae5_emailaddress": "@coalesce(item()?['crae5_emailaddress'],'')",
+                        "item/crae5_firstname": "@coalesce(item()?['crae5_firstname'],'')",
+                        "item/crae5_lastname": "@coalesce(item()?['crae5_lastname'],'')",
+                        "item/crae5_TpaRequestId@odata.bind": "@if(startsWith(string(variables('varTpaRequestId')), '/'), variables('varTpaRequestId'), concat('/crae5_spn_core_tpa_requestses(', variables('varTpaRequestId'), ')'))"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Append_New_Contact_Id": {
+                    "runAfter": {
+                      "Create_Contact_Record": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "c5d64cc2-dcb5-497b-a5d5-45ac80298a29"
+                    },
+                    "type": "AppendToArrayVariable",
+                    "inputs": {
+                      "name": "arrContactIds",
+                      "value": "@coalesce(body('Create_Contact_Record')?['crae5_spn_core_third_party_contactsid'], body('Create_Contact_Record')?['_record_id'])"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "and": [
+                  {
+                    "not": {
+                      "equals": [
+                        "@coalesce(item()?['_contactId'], '')",
+                        ""
+                      ]
+                    }
+                  }
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6361ec90-9bdb-48be-ba4d-643710ff9366"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Condition_Existing_TPA": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a73761cf-3403-4b52-983e-bb2e6ec3c339"
+          },
+          "type": "Foreach"
+        },
+        "Return_Response": {
+          "runAfter": {
+            "For_each_contact": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "661b76c4-055a-4f04-b5b7-f35c6c9d5c37"
+          },
+          "type": "Response",
+          "kind": "Http",
+          "inputs": {
+            "statusCode": 200,
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "requestId": "@variables('varTpaRequestId')",
+              "contactIds": "@variables('arrContactIds')"
+            }
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

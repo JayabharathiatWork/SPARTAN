@@ -1,0 +1,11 @@
+<botcomponent schemaname="crae5_agent.topic.APACInfoSecTechnologyStandards_r0SAZhdM72n4sBkazK_Na">
+  <componenttype>16</componenttype>
+  <description>This knowledge source provides information found in APAC InfoSec Technology Standards SharePoint.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>APAC InfoSec Technology Standards</name>
+  <parentbotid>
+    <schemaname>crae5_agent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

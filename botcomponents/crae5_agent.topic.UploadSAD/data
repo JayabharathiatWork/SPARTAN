@@ -1,0 +1,21 @@
+kind: AdaptiveDialog
+modelDescription: when the file retriever returns a file this stores the document as a variable for processing
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: Question
+      id: Question_V89uFJ
+      variable: Topic.uploadedFile
+      prompt: Please upload your document for analysis.
+      entity:
+        kind: FilePrebuiltEntity
+        sensitivityLevel: None
+        includeFileMetadata: true
+
+    - kind: EndDialog
+      id: 6Q0qbz
+
+inputType: {}
+outputType: {}

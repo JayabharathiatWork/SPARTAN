@@ -1,0 +1,661 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline-2": {
+        "api": {
+          "name": "shared_sharepointonline"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedsharepointonline_639bb"
+        },
+        "runtimeSource": "invoker"
+      },
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_f2a6f"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_onedriveforbusiness": {
+        "api": {
+          "name": "shared_onedriveforbusiness"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedonedriveforbusiness_ee37e"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "Please enter your input",
+                  "title": "Qid",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Init_Evidence": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Evidence",
+                "type": "string"
+              }
+            ]
+          },
+          "runAfter": {}
+        },
+        "Init_DocB64": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "CurrentDocB64",
+                "type": "string"
+              }
+            ]
+          },
+          "runAfter": {
+            "Init_Evidence": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Create_Run_Record": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "crae5_assessmentruns",
+              "item/crae5_name": "TPA Run @{triggerBody()?['text']} @{formatDateTime(utcNow(),'yyyy-MM-dd HH:mm:ss')}",
+              "item/crae5_questionnaireid": "@{triggerBody()?['text']}",
+              "item/crae5_status": "Running"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          },
+          "runAfter": {
+            "Init_DocB64": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Respond_to_PowerApp": {
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "status": "accepted",
+              "run_id": "@{outputs('Create_Run_Record')?['body/crae5_assessmentrunid']}",
+              "questionnaire_id": "@{triggerBody()?['text']}"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "x-ms-dynamically-added": true,
+                  "title": "status",
+                  "type": "string"
+                },
+                "run_id": {
+                  "x-ms-dynamically-added": true,
+                  "title": "run_id",
+                  "type": "string"
+                },
+                "questionnaire_id": {
+                  "x-ms-dynamically-added": true,
+                  "title": "questionnaire_id",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Create_Run_Record": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Scope_Try": {
+          "type": "Scope",
+          "actions": {
+            "Get_Answers": {
+              "type": "Http",
+              "inputs": {
+                "uri": "https://au.cyber-risk.upguard.com/api/public/experimental/vendor/questionnaire/answers",
+                "method": "GET",
+                "queries": {
+                  "id": "@{triggerBody()?['text']}"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "b18f8f46-74d5-4d61-a50d-835bb01bd5a1"
+                }
+              },
+              "runtimeConfiguration": {
+                "contentTransfer": {
+                  "transferMode": "Chunked"
+                }
+              },
+              "runAfter": {}
+            },
+            "Create_answer_file": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://bupaau.sharepoint.com/sites/TechnologySecurityAdvisoryandConsult",
+                  "folderPath": "/SAC App Library/Temp/@{triggerBody()?['text']}",
+                  "name": "answers-@{triggerBody()?['text']}-@{formatDateTime(utcNow(),'yyyyMMddHHmmss')}.txt",
+                  "body": "@body('Get_Answers')"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "CreateFile",
+                  "connectionName": "shared_sharepointonline-2"
+                }
+              },
+              "runAfter": {
+                "Get_Answers": [
+                  "Succeeded"
+                ]
+              },
+              "runtimeConfiguration": {
+                "contentTransfer": {
+                  "transferMode": "Chunked"
+                }
+              }
+            },
+            "Get_File_list": {
+              "type": "Http",
+              "inputs": {
+                "uri": "https://au.cyber-risk.upguard.com/api/public/experimental/vendor/questionnaire/attachment/list",
+                "method": "GET",
+                "queries": {
+                  "questionnaire_id": "@{triggerBody()?['text']}"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "b18f8f46-74d5-4d61-a50d-835bb01bd5a1"
+                }
+              },
+              "runtimeConfiguration": {
+                "contentTransfer": {
+                  "transferMode": "Chunked"
+                }
+              },
+              "runAfter": {
+                "Create_answer_file": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Condition": {
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "greater": [
+                      "@length(coalesce(body('Get_File_list')?['attachments'], json('[]')))",
+                      0
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Parse_File_List": {
+                  "type": "ParseJson",
+                  "inputs": {
+                    "content": "@body('Get_File_list')?['attachments']",
+                    "schema": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "file_name": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "uploaded_at": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "Select_File_Id": {
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@body('Parse_File_List')",
+                    "select": "@item()['id']"
+                  },
+                  "runAfter": {
+                    "Parse_File_List": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Compose_csv": {
+                  "type": "Compose",
+                  "inputs": "@join(body('Select_File_Id'),',')",
+                  "runAfter": {
+                    "Select_File_Id": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Download_Files_in_Zip": {
+                  "type": "Http",
+                  "inputs": {
+                    "uri": "https://au.cyber-risk.upguard.com/api/public/experimental/vendor/questionnaire/attachment",
+                    "method": "GET",
+                    "queries": {
+                      "attachment_ids": "@{triggerBody()?['text']}",
+                      "zip": "@{true}"
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "b18f8f46-74d5-4d61-a50d-835bb01bd5a1"
+                    }
+                  },
+                  "runtimeConfiguration": {
+                    "contentTransfer": {
+                      "transferMode": "Chunked"
+                    }
+                  },
+                  "runAfter": {
+                    "Compose_csv": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Create_file": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://bupaau.sharepoint.com/sites/TechnologySecurityAdvisoryandConsult",
+                      "folderPath": "/SAC App Library/Temp",
+                      "name": "evidence-@{triggerBody()?['text']}-@{formatDateTime(utcNow(),'yyyyMMddHHmmss')}.zip",
+                      "body": "@base64ToBinary(body('Download_Files_in_Zip')?['$content'])"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "operationId": "CreateFile",
+                      "connectionName": "shared_sharepointonline-2"
+                    }
+                  },
+                  "runAfter": {
+                    "Download_Files_in_Zip": [
+                      "Succeeded"
+                    ]
+                  },
+                  "runtimeConfiguration": {
+                    "contentTransfer": {
+                      "transferMode": "Chunked"
+                    }
+                  }
+                },
+                "Extract_folder": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://bupaau.sharepoint.com/sites/TechnologySecurityAdvisoryandConsult",
+                      "source": "@outputs('Create_file')?['body/Path']",
+                      "destination": "@{replace(outputs('Create_file')?['body/Path'],'.zip','')}/@{triggerBody()?['text']}",
+                      "overwrite": true
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "operationId": "ExtractFolderV2",
+                      "connectionName": "shared_sharepointonline-2"
+                    }
+                  },
+                  "runAfter": {
+                    "Create_file": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Get_files_(properties_only)": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://bupaau.sharepoint.com/sites/TechnologySecurityAdvisoryandConsult",
+                      "table": "df815d7a-1665-49dc-b7cb-8e6585330f84",
+                      "$filter": "FSObjType eq 0",
+                      "folderPath": "@replace(replace(outputs('Create_file')?['body/Path'],'/SAC App Library',''),'.zip','')"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "operationId": "GetFileItems",
+                      "connectionName": "shared_sharepointonline-2"
+                    }
+                  },
+                  "runAfter": {
+                    "Extract_folder": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Apply_to_each": {
+                  "type": "Foreach",
+                  "foreach": "@outputs('Get_files_(properties_only)')?['body/value']",
+                  "actions": {
+                    "Get_file_content": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "dataset": "https://bupaau.sharepoint.com/sites/TechnologySecurityAdvisoryandConsult",
+                          "id": "@items('Apply_to_each')?['{Identifier}']",
+                          "inferContentType": true
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "operationId": "GetFileContent",
+                          "connectionName": "shared_sharepointonline-2"
+                        }
+                      }
+                    },
+                    "Compose_Ext": {
+                      "type": "Compose",
+                      "inputs": "@toLower(last(split(coalesce(items('Apply_to_each')?['{FilenameWithExtension}'], items('Apply_to_each')?['{Name}'], ''), '.')))",
+                      "runAfter": {
+                        "Get_file_content": [
+                          "Succeeded"
+                        ]
+                      }
+                    },
+                    "Condition_Convert": {
+                      "type": "If",
+                      "expression": {
+                        "or": [
+                          {
+                            "equals": [
+                              "@outputs('Compose_Ext')",
+                              "pdf"
+                            ]
+                          },
+                          {
+                            "equals": [
+                              "@outputs('Compose_Ext')",
+                              "png"
+                            ]
+                          },
+                          {
+                            "equals": [
+                              "@outputs('Compose_Ext')",
+                              "jpg"
+                            ]
+                          },
+                          {
+                            "equals": [
+                              "@outputs('Compose_Ext')",
+                              "jpeg"
+                            ]
+                          }
+                        ]
+                      },
+                      "actions": {
+                        "Set_DocB64_direct": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "CurrentDocB64",
+                            "value": "@base64(body('Get_file_content'))"
+                          }
+                        }
+                      },
+                      "else": {
+                        "actions": {
+                          "OD_Create": {
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "parameters": {
+                                "folderPath": "/",
+                                "name": "@{guid()}-@{coalesce(items('Apply_to_each')?['{FilenameWithExtension}'], items('Apply_to_each')?['{Name}'])}",
+                                "body": "@body('Get_file_content')"
+                              },
+                              "host": {
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+                                "operationId": "CreateFile",
+                                "connectionName": "shared_onedriveforbusiness"
+                              }
+                            }
+                          },
+                          "OD_Convert": {
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "parameters": {
+                                "id": "@outputs('OD_Create')?['body/Id']",
+                                "type": "PDF"
+                              },
+                              "host": {
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+                                "operationId": "ConvertFile",
+                                "connectionName": "shared_onedriveforbusiness"
+                              }
+                            },
+                            "runAfter": {
+                              "OD_Create": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "Set_DocB64_converted": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "CurrentDocB64",
+                              "value": "@base64(body('OD_Convert'))"
+                            },
+                            "runAfter": {
+                              "OD_Convert": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "OD_Delete": {
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "parameters": {
+                                "id": "@outputs('OD_Create')?['body/Id']"
+                              },
+                              "host": {
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+                                "operationId": "DeleteFile",
+                                "connectionName": "shared_onedriveforbusiness"
+                              }
+                            },
+                            "runAfter": {
+                              "Set_DocB64_converted": [
+                                "Succeeded",
+                                "Failed"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Compose_Ext": [
+                          "Succeeded"
+                        ]
+                      }
+                    },
+                    "Run_a_prompt": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "recordId": "4f8257c7-a869-4096-bf60-cbe5b04f44bd",
+                          "item/requestv2/Document_20input/base64Encoded": "@variables('CurrentDocB64')"
+                        },
+                        "host": {
+                          "apiId": "providers/Microsoft.ProcessSimple/operationGroups/aibuilder",
+                          "operationId": "aibuilderpredict_customprompt",
+                          "connectionName": "shared_commondataserviceforapps"
+                        }
+                      },
+                      "runAfter": {
+                        "Condition_Convert": [
+                          "Succeeded"
+                        ]
+                      }
+                    },
+                    "Append_Evidence": {
+                      "type": "AppendToStringVariable",
+                      "inputs": {
+                        "name": "Evidence",
+                        "value": "\n\n=== EVIDENCE FILE: @{coalesce(items('Apply_to_each')?['{FilenameWithExtension}'], items('Apply_to_each')?['{Name}'])} ===\n@{coalesce(body('Run_a_prompt')?['responsev2']?['predictionOutput']?['text'], 'Classification unavailable for this file.')}"
+                      },
+                      "runAfter": {
+                        "Run_a_prompt": [
+                          "Succeeded",
+                          "Failed"
+                        ]
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Get_files_(properties_only)": [
+                      "Succeeded"
+                    ]
+                  },
+                  "runtimeConfiguration": {
+                    "concurrency": {
+                      "repetitions": 1
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "Get_File_list": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Run_NIST_prompt": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "recordId": "4add02bf-7496-4a09-8400-667be7a4bffb",
+                  "item/requestv2/Text_20input": "QUESTIONNAIRE ANSWERS:\n@{body('Get_Answers')}\n\nSUPPORTING EVIDENCE ANALYSIS:\n@{if(greater(length(variables('Evidence')),0), variables('Evidence'), 'No supporting evidence documents were provided for this questionnaire.')}"
+                },
+                "host": {
+                  "apiId": "providers/Microsoft.ProcessSimple/operationGroups/aibuilder",
+                  "operationId": "aibuilderpredict_customprompt",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              },
+              "runAfter": {
+                "Condition": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Update_Run_Complete": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "crae5_assessmentruns",
+                  "recordId": "@outputs('Create_Run_Record')?['body/crae5_assessmentrunid']",
+                  "item/crae5_status": "Complete",
+                  "item/crae5_resultjson": "@{body('Run_NIST_prompt')?['responsev2']?['predictionOutput']?['text']}"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              },
+              "runAfter": {
+                "Run_NIST_prompt": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "Respond_to_PowerApp": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Scope_Catch": {
+          "type": "Scope",
+          "actions": {
+            "Update_Run_Failed": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "crae5_assessmentruns",
+                  "recordId": "@outputs('Create_Run_Record')?['body/crae5_assessmentrunid']",
+                  "item/crae5_status": "Failed",
+                  "item/crae5_errordetail": "@{if(greater(length(string(result('Scope_Try'))),8000), substring(string(result('Scope_Try')),0,8000), string(result('Scope_Try')))}"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Scope_Try": [
+              "Failed",
+              "TimedOut",
+              "Skipped"
+            ]
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

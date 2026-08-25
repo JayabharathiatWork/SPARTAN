@@ -1,0 +1,10 @@
+<botcomponent schemaname="crae5_agent.gpt.default">
+  <componenttype>15</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>SPARTAN SBD assessment agent</name>
+  <parentbotid>
+    <schemaname>crae5_agent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

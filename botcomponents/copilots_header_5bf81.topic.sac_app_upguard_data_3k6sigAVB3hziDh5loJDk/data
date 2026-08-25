@@ -1,0 +1,4 @@
+kind: KnowledgeSourceConfiguration
+source:
+  kind: DataverseStructuredSearchSource
+  skillConfiguration: sac_app_upguard_data_Nh2YDXzYb8Vv8ntTkv7_Y

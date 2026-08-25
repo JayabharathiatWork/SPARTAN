@@ -1,0 +1,14 @@
+kind: TaskDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Document_20input
+    name: Document_20input
+    shouldPromptUser: true
+
+modelDisplayName: TPA Evidence Document Classification and Summary Prompt
+modelDescription: TPA Evidence Document Classification and Summary Prompt
+action:
+  kind: InvokeAIBuilderModelTaskAction
+  aIModelId: 4f8257c7-a869-4096-bf60-cbe5b04f44bd
+
+outputMode: All

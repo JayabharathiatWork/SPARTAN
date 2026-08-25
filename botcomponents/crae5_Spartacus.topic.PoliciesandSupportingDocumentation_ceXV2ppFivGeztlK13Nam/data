@@ -1,0 +1,4 @@
+kind: KnowledgeSourceConfiguration
+source:
+  kind: SharePointSearchSource
+  site: https://bupaau.sharepoint.com/sites/policiesprocedures/Shared%20Documents

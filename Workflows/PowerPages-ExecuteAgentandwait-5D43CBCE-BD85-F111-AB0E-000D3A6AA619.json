@@ -1,0 +1,365 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_microsoftcopilotstudio": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "crae5_sharedmicrosoftcopilotstudio_9a2c2"
+        },
+        "api": {
+          "name": "shared_microsoftcopilotstudio"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "d37d4a6b-d494-4bf9-86c7-911267302904"
+          },
+          "type": "Request",
+          "kind": "PowerPages",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "tpdata",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Compose_ParseInput": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "02db93ac-d70f-4f66-ba21-63b5b68360aa"
+          },
+          "type": "Compose",
+          "inputs": "@json(string(triggerBody()['text']))"
+        },
+        "Set_varCorrelationId": {
+          "runAfter": {
+            "Compose_ParseInput": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d51f0c11-02f4-4fae-9990-c511978abd26"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varCorrelationId",
+                "type": "string",
+                "value": "@coalesce(outputs('Compose_ParseInput')?['correlation_id'], guid())"
+              }
+            ]
+          }
+        },
+        "Set_varThirdParties": {
+          "runAfter": {
+            "Set_varCorrelationId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8511f02b-83bf-4fc7-b9d7-8c289f2ff58f"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varThirdParties",
+                "type": "array",
+                "value": "@coalesce(outputs('Compose_ParseInput')?['third_parties'], createArray())"
+              }
+            ]
+          }
+        },
+        "Init_arrResults": {
+          "runAfter": {
+            "Set_varThirdParties": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8b6305b0-8341-4f88-9c80-c78724ae1e4f"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "arrResults",
+                "type": "array",
+                "value": []
+              }
+            ]
+          }
+        },
+        "Condition_BatchSize": {
+          "actions": {
+            "Apply_to_each_vendor": {
+              "foreach": "@variables('varThirdParties')",
+              "actions": {
+                "Invoke_Agent": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "6ae00fa7-9312-4590-8a72-ba5a4875a8a0"
+                  },
+                  "type": "OpenApiConnectionWebhook",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_microsoftcopilotstudio",
+                      "operationId": "ExecuteCopilotAsyncV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_microsoftcopilotstudio"
+                    },
+                    "parameters": {
+                      "Copilot": "copilots_header_5bf81",
+                      "body/message": "@items('Apply_to_each_vendor')"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Parse_AgentReply": {
+                  "runAfter": {
+                    "Invoke_Agent": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "3148e123-9cb2-4187-a90e-d30604cf81d0"
+                  },
+                  "type": "Compose",
+                  "inputs": "@json(coalesce(body('Invoke_Agent')?['lastResponse'], first(body('Invoke_Agent')?['responses']), '{}'))"
+                },
+                "Compose_Result": {
+                  "runAfter": {
+                    "Parse_AgentReply": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "f5b36f5a-2cb9-42e1-84d8-8ae922f98d5c"
+                  },
+                  "type": "Compose",
+                  "inputs": {
+                    "index": "@items('Apply_to_each_vendor')?['index']",
+                    "third_party_name": "@{items('Apply_to_each_vendor')?['third_party_name']}",
+                    "primary_domain": "@{coalesce(outputs('Parse_AgentReply')?['Pre_Fill']?['primary_domain'], items('Apply_to_each_vendor')?['primary_domain'])}",
+                    "matched": "@coalesce(outputs('Parse_AgentReply')?['UpGuard_Found'], false)",
+                    "source": "@{if(equals(coalesce(outputs('Parse_AgentReply')?['UpGuard_Found'], false), true), 'upguard', 'not_monitored')}",
+                    "upguard_record_id": "@{coalesce(outputs('Parse_AgentReply')?['UpGuard_Record_Id'], '')}",
+                    "service_description": "",
+                    "contract_owner": "",
+                    "data_access_scope": "",
+                    "hosting_location": "",
+                    "supplier_criticality": "@{if(equals(coalesce(outputs('Parse_AgentReply')?['UpGuard_Tier'], -1), -1), '', if(equals(coalesce(outputs('Parse_AgentReply')?['UpGuard_Tier'], -1), 1), 'High', if(equals(coalesce(outputs('Parse_AgentReply')?['UpGuard_Tier'], -1), 2), 'Medium', 'Low')))}",
+                    "contract_start_date": "",
+                    "security_due_diligence_status": "@{if(equals(coalesce(outputs('Parse_AgentReply')?['UpGuard_Found'], false), true), 'In progress', 'Not started')}",
+                    "pre_fill": "@coalesce(outputs('Parse_AgentReply')?['Pre_Fill'], json('{}'))",
+                    "hints": "@coalesce(outputs('Parse_AgentReply')?['Hints'], json('{}'))",
+                    "lookup_notes": "@{coalesce(outputs('Parse_AgentReply')?['Lookup_Notes'], '')}"
+                  }
+                },
+                "Compose_Result_Fallback": {
+                  "runAfter": {
+                    "Invoke_Agent": [
+                      "Failed",
+                      "TimedOut"
+                    ],
+                    "Parse_AgentReply": [
+                      "Failed",
+                      "TimedOut"
+                    ],
+                    "Compose_Result": [
+                      "Failed"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "57c49bf2-ae9e-4a29-b266-91945a06cffc"
+                  },
+                  "type": "Compose",
+                  "inputs": {
+                    "index": "@items('Apply_to_each_vendor')?['index']",
+                    "third_party_name": "@{items('Apply_to_each_vendor')?['third_party_name']}",
+                    "primary_domain": "@{coalesce(items('Apply_to_each_vendor')?['primary_domain'], '')}",
+                    "matched": false,
+                    "source": "error",
+                    "upguard_record_id": "",
+                    "service_description": "",
+                    "contract_owner": "",
+                    "data_access_scope": "",
+                    "hosting_location": "",
+                    "supplier_criticality": "",
+                    "contract_start_date": "",
+                    "security_due_diligence_status": "",
+                    "pre_fill": {},
+                    "hints": {},
+                    "lookup_notes": "Agent invocation failed for this vendor."
+                  }
+                },
+                "Append_Result_Success": {
+                  "runAfter": {
+                    "Compose_Result": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "726847f2-d994-496f-9dce-77e7d3aa7ab1"
+                  },
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "arrResults",
+                    "value": "@outputs('Compose_Result')"
+                  }
+                },
+                "Append_Result_Fallback": {
+                  "runAfter": {
+                    "Compose_Result_Fallback": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "92f67d12-3ee3-4aec-abdc-030c2bce963e"
+                  },
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "arrResults",
+                    "value": "@outputs('Compose_Result_Fallback')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "6865bede-0969-47b8-9e1f-7ece4b906abc"
+              },
+              "type": "Foreach",
+              "runtimeConfiguration": {
+                "concurrency": {
+                  "repetitions": 1
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Init_arrResults": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Compose_ErrorPayload": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "59934fcc-b95b-4ded-8a84-155b160450c8"
+                },
+                "type": "Compose",
+                "inputs": {
+                  "results": [],
+                  "error": "Batch size invalid: must be 1-25 vendors.",
+                  "correlation_id": "@variables('varCorrelationId')"
+                }
+              },
+              "Response_Invalid_Batch": {
+                "runAfter": {
+                  "Compose_ErrorPayload": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "fceaa0bb-254b-4b39-8c56-7f93db6aa6de"
+                },
+                "type": "Response",
+                "kind": "Http",
+                "inputs": {
+                  "statusCode": 400,
+                  "headers": {
+                    "Content-Type": "application/json"
+                  },
+                  "body": "@outputs('Compose_ErrorPayload')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "greater": [
+                  "@length(variables('varThirdParties'))",
+                  0
+                ]
+              },
+              {
+                "lessOrEquals": [
+                  "@length(variables('varThirdParties'))",
+                  25
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ce92053a-4c68-41e9-8fe2-a8562367b0cb"
+          },
+          "type": "If"
+        },
+        "Compose_Response": {
+          "runAfter": {
+            "Condition_BatchSize": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9a5d59fc-df14-4e4e-a8e4-005fb68fdbbc"
+          },
+          "type": "Compose",
+          "inputs": "@json(concat('{\"results\":', string(variables('arrResults')), ',\"correlation_id\":\"', variables('varCorrelationId'), '\"}'))"
+        },
+        "Response_Success": {
+          "runAfter": {
+            "Compose_Response": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6399d8c0-a6bb-4821-8e20-5af0b880b1ef"
+          },
+          "type": "Response",
+          "kind": "Http",
+          "inputs": {
+            "statusCode": 200,
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": "@outputs('Compose_Response')"
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

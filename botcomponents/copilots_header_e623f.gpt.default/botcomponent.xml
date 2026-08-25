@@ -1,0 +1,11 @@
+<botcomponent schemaname="copilots_header_e623f.gpt.default">
+  <componenttype>15</componenttype>
+  <description>Agent triages incoming requests</description>
+  <iscustomizable>0</iscustomizable>
+  <name>SPARTAN security request triage agent</name>
+  <parentbotid>
+    <schemaname>copilots_header_e623f</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

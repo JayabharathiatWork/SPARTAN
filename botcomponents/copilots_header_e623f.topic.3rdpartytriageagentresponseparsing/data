@@ -1,0 +1,139 @@
+kind: AdaptiveDialog
+modelDescription: Parses json received from SPARTAN 3rd party triage agent into a variable for use by the agent
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: ParseValue
+      id: 9B9g07
+      variable: Topic._3rdPartyAgentResponse
+      valueType:
+        kind: Record
+        properties:
+          error: Blank
+          sys_id: String
+          vendors:
+            type:
+              kind: Table
+              properties:
+                contactInformation: String
+                dataGaps:
+                  type:
+                    kind: Table
+
+                internet:
+                  type:
+                    kind: Record
+                    properties:
+                      companySize: String
+                      securityUrls:
+                        type:
+                          kind: Record
+                          properties:
+                            complianceUrl: String
+                            privacyUrl: String
+                            trustUrl: String
+
+                      servicesProvided: String
+                      vendorSummary: String
+
+                primaryDomain: String
+                serviceDescription: String
+                tiering:
+                  type:
+                    kind: Record
+                    properties:
+                      rulesEvaluated:
+                        type:
+                          kind: Record
+                          properties:
+                            B: String
+                            E: String
+                            H: String
+                            I: String
+
+                      tierAssigned: String
+                      tierRationale: String
+
+                upguard:
+                  type:
+                    kind: Record
+                    properties:
+                      lastAssessmentDate: String
+                      recordFound: Boolean
+                      recordId: Blank
+
+                useCase: String
+                vendorCategory: Blank
+                vendorName: String
+
+      value: =System.Recognizer.TriggeringMessage.Text
+
+    - kind: EndDialog
+      id: 9HipeU
+
+inputType: {}
+outputType:
+  properties:
+    _3rdPartyAgentResponse:
+      displayName: _3rdPartyAgentResponse
+      type:
+        kind: Record
+        properties:
+          error: Blank
+          sys_id: String
+          vendors:
+            type:
+              kind: Table
+              properties:
+                contactInformation: String
+                dataGaps:
+                  type:
+                    kind: Table
+
+                internet:
+                  type:
+                    kind: Record
+                    properties:
+                      companySize: String
+                      securityUrls:
+                        type:
+                          kind: Record
+                          properties:
+                            complianceUrl: String
+                            privacyUrl: String
+                            trustUrl: String
+
+                      servicesProvided: String
+                      vendorSummary: String
+
+                primaryDomain: String
+                serviceDescription: String
+                tiering:
+                  type:
+                    kind: Record
+                    properties:
+                      rulesEvaluated:
+                        type:
+                          kind: Record
+                          properties:
+                            B: String
+                            E: String
+                            H: String
+                            I: String
+
+                      tierAssigned: String
+                      tierRationale: String
+
+                upguard:
+                  type:
+                    kind: Record
+                    properties:
+                      lastAssessmentDate: String
+                      recordFound: Boolean
+                      recordId: Blank
+
+                useCase: String
+                vendorCategory: Blank
+                vendorName: String

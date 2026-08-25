@@ -1,0 +1,1 @@
+crae5_age: =If(IsBlank(crae5_closeddate),DateDiff(crae5_createddate, UTCNow(),TimeUnit.Days),DateDiff(crae5_createddate, crae5_closeddate,TimeUnit.Days))

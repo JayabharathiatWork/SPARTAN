@@ -1,0 +1,11 @@
+kind: TaskDialog
+modelDisplayName: Retrieve File
+modelDescription: File retriever
+outputs:
+  - propertyName: file
+
+action:
+  kind: InvokeFlowTaskAction
+  flowId: 96fe1ca3-1d24-f111-8341-000d3ad2256a
+
+outputMode: All

@@ -1,0 +1,10 @@
+<botcomponent schemaname="crae5_securityComplianceAnalyzer.action.TPANistCSF2.0basedassessment">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>TPA Nist CSF 2.0 based assessment</name>
+  <parentbotid>
+    <schemaname>crae5_securityComplianceAnalyzer</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

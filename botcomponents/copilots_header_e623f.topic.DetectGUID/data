@@ -1,0 +1,28 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    triggerQueries:
+      - is this a guid
+      - detect guid
+      - does this look like a guid
+      - check if this is a guid
+      - validate guid format
+      - is this string a valid guid
+      - guid checker
+      - test for guid
+      - identify if it's a guid
+
+  actions:
+    - kind: Question
+      id: Question_f0OeuU
+      variable: Global.GUID
+      prompt: "Please enter the GUID (with or without dashes):"
+      entity: StringPrebuiltEntity
+
+    - kind: EndDialog
+      id: EFu6ib
+
+inputType: {}
+outputType: {}

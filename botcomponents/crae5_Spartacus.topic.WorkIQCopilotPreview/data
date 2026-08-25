@@ -1,0 +1,11 @@
+kind: TaskDialog
+modelDisplayName: Work IQ Copilot (Preview)
+action:
+  kind: InvokeExternalAgentTaskAction
+  connectionReference: crae5_Spartacus.shared_a365copilotchatmcp.shared-a365copilotch-5732063c-9dfb-4902-ab2b-b213e53be0f9
+  connectionProperties:
+    mode: Invoker
+
+  operationDetails:
+    kind: ModelContextProtocolMetadata
+    operationId: mcp_m365copilot

@@ -1,0 +1,10 @@
+<botcomponent schemaname="crae5_agent.topic.UploadSAD">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>Upload SAD</name>
+  <parentbotid>
+    <schemaname>crae5_agent</schemaname>
+  </parentbotid>
+  <statecode>1</statecode>
+  <statuscode>2</statuscode>
+</botcomponent>

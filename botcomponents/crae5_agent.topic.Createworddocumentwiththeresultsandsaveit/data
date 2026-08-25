@@ -1,0 +1,45 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    triggerQueries:
+      - create a word document with the results and save it
+      - save the results in a word file
+      - export results to Word document
+      - generate Word doc from results
+      - make a Word file with these results
+      - write the results into a Word document and save it
+      - can you put the results in a Word doc?
+      - save my results as a .docx file
+      - create and save word report of the results
+
+  actions:
+    - kind: InvokeConnectorAction
+      id: invokeConnectorAction_fL4Udz
+      input:
+        binding:
+          content: =System.LastMessage.Text
+          fileName: output.docx
+
+      output:
+        kind: SingleVariableOutputBinding
+        variable: Topic.CreateWordFileWithContent
+
+      connectionReference: crae5_agent.shared_wordonlinebusiness.shared-wordonlinebus-bb860ea4-4307-4f52-a0f5-b7b127fd965c
+      connectionProperties:
+        name: crae5_agent.shared_wordonlinebusiness.shared-wordonlinebus-bb860ea4-4307-4f52-a0f5-b7b127fd965c
+        mode: Invoker
+
+      operationId: CreateWordFileWithContent
+
+    - kind: InvokeConnectorAction
+      id: invokeConnectorAction_VBAh4K
+      connectionReference: crae5_agent.shared_sharepointonline.72dd64d344bf4762b490b93ff2b798cf
+      connectionProperties:
+        mode: Invoker
+
+      operationId: CreateFile
+
+inputType: {}
+outputType: {}

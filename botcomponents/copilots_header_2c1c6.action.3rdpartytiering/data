@@ -1,0 +1,29 @@
+kind: TaskDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: _33rd_20party_20record
+    name: 3rd party record
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: additional_20pisef_20info
+    name: additional pisef info
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: pisef_20record
+    name: pisef record
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: Upguard_20Record
+    name: Upguard Record
+    shouldPromptUser: true
+
+modelDisplayName: 3rd party tiering
+modelDescription: 3rd party tiering
+action:
+  kind: InvokeAIBuilderModelTaskAction
+  aIModelId: 510ee44f-c7fd-4a0a-a4a4-d678129c98b9
+
+outputMode: All

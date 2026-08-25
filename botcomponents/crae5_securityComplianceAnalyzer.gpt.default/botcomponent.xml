@@ -1,0 +1,11 @@
+<botcomponent schemaname="crae5_securityComplianceAnalyzer.gpt.default">
+  <componenttype>15</componenttype>
+  <description>Analyzes information security compliance documents such as SOC 2, ISO 27001, and Cyber Essentials, providing feedback and a rating based on compliance standards.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>SPARTAN 3rd Party Analyst</name>
+  <parentbotid>
+    <schemaname>crae5_securityComplianceAnalyzer</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

@@ -1,0 +1,17 @@
+<botcomponent_msdyn_aimodelset>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="copilots_header_2c1c6.action.3rdpartytiering" msdyn_aimodelid.msdyn_aimodelid="510ee44f-c7fd-4a0a-a4a4-d678129c98b9">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crae5_agent.topic.Untitled1" msdyn_aimodelid.msdyn_aimodelid="7a8bb6f7-8511-4c63-b4a0-4803d35d9d58">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crae5_agent.topic.Untitled1" msdyn_aimodelid.msdyn_aimodelid="fae9bbe4-26d7-4b8d-91fd-6b7c41b8e170">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crae5_securityComplianceAnalyzer.action.TPAEvidenceDocumentClassificationandSummaryPrompt" msdyn_aimodelid.msdyn_aimodelid="4f8257c7-a869-4096-bf60-cbe5b04f44bd">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crae5_securityComplianceAnalyzer.action.TPANistCSF2.0basedassessment" msdyn_aimodelid.msdyn_aimodelid="4add02bf-7496-4a09-8400-667be7a4bffb">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+</botcomponent_msdyn_aimodelset>

@@ -1,0 +1,219 @@
+<ImportExportXml version="9.2.26073.163" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26073.163" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26073.00163">
+  <SolutionManifest>
+    <UniqueName>SPARTANSln</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="SPARTAN-Sln" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions />
+    <Version>1.0.0.1</Version>
+    <Managed>0</Managed>
+    <Publisher>
+      <UniqueName>Cr5f0d9</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="CDS Default Publisher" languagecode="1033" />
+      </LocalizedNames>
+      <Descriptions />
+      <EMailAddress xsi:nil="true"></EMailAddress>
+      <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
+      <CustomizationPrefix>crae5</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>66929</CustomizationOptionValuePrefix>
+      <Addresses>
+        <Address>
+          <AddressNumber>1</AddressNumber>
+          <AddressTypeCode xsi:nil="true"></AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode xsi:nil="true"></ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+        <Address>
+          <AddressNumber>2</AddressNumber>
+          <AddressTypeCode xsi:nil="true"></AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode xsi:nil="true"></ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+      </Addresses>
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="1" schemaName="crae5_assessmentrun" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sacapp_tbl_hc" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_3rd_party_data" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_assessments_required_controls" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_assessments_sta" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_assessments_sta_issues" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_assessments_tpa" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_assessment_components" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_assessment_recommendations" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_bupa_controls" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_components" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_document_auditing" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_email_templates" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_giso_directives" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_hc_aquisition_questions" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_health_centers_audit_remediations" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_health_centers_required_controls" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_issues" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_pia_data" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_pisef_data" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_protecht_issues" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_snow_pci_data" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_stake_holders" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_sys_nist_csf2" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_sys_portfolio" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_sac_app_upguard_data" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spartan_tbl_tpa_assessment_reporting" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spartan_tpa_ai_assisst" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spartan_tpa_contact" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spartan_tpa_questionaires" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spartan_tpa_questionaire_metadata" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spartan_tpa_questionaire_responses" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spartan_tpa_security_urls" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_aigov_assessments" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_aigov_requests" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_dga_assessments" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_dga_requests" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_documents" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_document_versions" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_pia_assessments" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_pia_requests" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_questionnaires" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_questions" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_question_responses" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_requests" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_sbd_assessments" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_sbd_components" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_sbd_data_governance" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_sbd_impacts" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_sbd_mitre_threats" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_sbd_requests" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_sbd_risks" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_stakeholders" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_tasks" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_third_party_contacts" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_tpa_assessments" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_spn_core_tpa_requests" behavior="0" />
+      <RootComponent type="1" schemaName="crae5_thirdpartylookup" behavior="0" />
+      <RootComponent type="1" schemaName="systemuser" behavior="2" />
+      <RootComponent type="1" schemaName="task" behavior="1" />
+      <RootComponent type="1" schemaName="team" behavior="2" />
+      <RootComponent type="9" schemaName="crae5_countries" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_dataclassification" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_datalocation" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_datapiinature" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_datatype" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_assessment_status" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_business_priority" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_business_unit" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_change_type_complexity" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_component_change_type" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_control_rating" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_control_status" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_criticality" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_cyber_risks" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_data_quantity" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_issue_rating" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_issue_source" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_issue_status" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_issue_type" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_legal_compliance" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_network_access" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_nist_requirement" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_security_domain" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_sta_level" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_sac_app_tpa_type" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_spartan_choice_tpa_portfolio" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_spartan_choice_tp_portfolio" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_spartan_document_actions" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_spartan_sta_change_type" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_spartan_tpa_page_category" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_spn_choice_budget" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_spn_ch_local_remote_access" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_spn_ch_request_status" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_spn_ch_tpa_access_method" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_spn_ch_tpa_request_type" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_spn_ch_vendor_category" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_spn_core_aigov_triagelevel" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_spn_core_dg_triagelevel" behavior="0" />
+      <RootComponent type="9" schemaName="crae5_spn_core_privacy_triagelevel" behavior="0" />
+      <RootComponent type="29" id="{26e95b2b-a796-f111-8075-6045bdc4ac5d}" behavior="0" />
+      <RootComponent type="29" id="{5d43cbce-bd85-f111-ab0e-000d3a6aa619}" behavior="0" />
+      <RootComponent type="29" id="{72e4f7ef-999a-f111-b8db-6045bdc4ac5d}" behavior="0" />
+      <RootComponent type="29" id="{733eead4-a17c-f111-ab0f-7ced8da0d7ff}" behavior="0" />
+      <RootComponent type="29" id="{92eb6a8a-6a2d-f111-88b4-7ced8d326fb8}" behavior="0" />
+      <RootComponent type="29" id="{96fe1ca3-1d24-f111-8341-000d3ad2256a}" behavior="0" />
+      <RootComponent type="29" id="{b56c09ce-999a-f111-b8db-7ced8d32a151}" behavior="0" />
+      <RootComponent type="29" id="{ca71b285-df8a-f111-ab0f-6045bdc4ac5d}" behavior="0" />
+      <RootComponent type="61" schemaName="crae5_account" behavior="0" />
+      <RootComponent type="401" id="{4add02bf-7496-4a09-8400-667be7a4bffb}" behavior="0" />
+      <RootComponent type="401" id="{4f8257c7-a869-4096-bf60-cbe5b04f44bd}" behavior="0" />
+      <RootComponent type="401" id="{510ee44f-c7fd-4a0a-a4a4-d678129c98b9}" behavior="0" />
+      <RootComponent type="401" id="{7a8bb6f7-8511-4c63-b4a0-4803d35d9d58}" behavior="0" />
+      <RootComponent type="401" id="{dcc65419-da21-4d52-afa6-b37ca0972981}" behavior="0" />
+      <RootComponent type="401" id="{fae9bbe4-26d7-4b8d-91fd-6b7c41b8e170}" behavior="0" />
+    </RootComponents>
+    <MissingDependencies>
+      <MissingDependency>
+        <Required type="61" schemaName="DocumentManagement.svg" displayName="DocumentManagement.svg" solution="PowerPlatformEnvironmentSettings (2.2.3475.1)">
+          <package appName="PowerPlatformEnvironmentSettingsApp" version="2.2.3475.1">PowerPlatformEnvironmentSettingsApp_Anchor (2.2.3475.1)</package>
+        </Required>
+        <Dependent type="1" schemaName="crae5_spn_core_requests" displayName="spn_core_requests" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.Grid.GridControl" displayName="MscrmControls.Grid.GridControl" solution="BaseCustomControlsCore (9.0.2607.3004)">
+          <package appName="Base Custom Controls" version="9.0.2607.3004">BaseCustomControlsCore (9.0.2607.3004)</package>
+        </Required>
+        <Dependent type="60" displayName="Information" parentDisplayName="sac_app_assessments_tpa" id="{981c960a-4f87-4272-83b7-2f9adb5d086c}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="systemuser" displayName="SystemUser" parentSchemaName="" solution="msdyn_UserShareSecuredFields (1.0.0.0)" />
+        <Dependent type="1" schemaName="systemuser" displayName="SystemUser" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="team" displayName="Team" parentSchemaName="" solution="msdynce_AppCommonPatch (9.0.1904.4006)" />
+        <Dependent type="1" schemaName="team" displayName="Team" />
+      </MissingDependency>
+    </MissingDependencies>
+  </SolutionManifest>
+</ImportExportXml>

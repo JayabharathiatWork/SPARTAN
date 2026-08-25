@@ -1,0 +1,10 @@
+<botcomponent schemaname="copilots_header_e623f.topic.DetectGUID">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>Detect GUID</name>
+  <parentbotid>
+    <schemaname>copilots_header_e623f</schemaname>
+  </parentbotid>
+  <statecode>1</statecode>
+  <statuscode>2</statuscode>
+</botcomponent>

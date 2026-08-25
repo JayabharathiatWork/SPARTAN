@@ -1,0 +1,11 @@
+<botcomponent schemaname="copilots_header_5bf81.topic.sac_app_assessments_tpa_oUHuhjDLeCLqnkjYjWT5M">
+  <componenttype>16</componenttype>
+  <description>This knowledge source answers questions regarding current and past third-party security assesments</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Third party assessments table</name>
+  <parentbotid>
+    <schemaname>copilots_header_5bf81</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

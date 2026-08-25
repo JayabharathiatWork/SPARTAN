@@ -1,0 +1,4 @@
+kind: KnowledgeSourceConfiguration
+source:
+  kind: SharePointSearchSource
+  site: https://bupaau.sharepoint.com/sites/policiesprocedures/Shared%20Documents/.2025_PolicyHub/APAC%20InfoSec%20Technology%20Standards

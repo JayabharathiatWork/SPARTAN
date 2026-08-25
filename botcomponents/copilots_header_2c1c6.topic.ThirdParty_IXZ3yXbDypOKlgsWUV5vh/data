@@ -1,0 +1,4 @@
+kind: KnowledgeSourceConfiguration
+source:
+  kind: SharePointSearchSource
+  site: https://bupaau.sharepoint.com/sites/TechnologySecurityAdvisoryandConsult/SAC%20App%20Library/Copilot%20Studio/Knowledge/Third%20Party

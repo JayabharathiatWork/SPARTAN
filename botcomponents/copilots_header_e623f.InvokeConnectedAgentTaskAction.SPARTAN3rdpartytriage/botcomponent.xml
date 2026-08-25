@@ -1,0 +1,11 @@
+<botcomponent schemaname="copilots_header_e623f.InvokeConnectedAgentTaskAction.SPARTAN3rdpartytriage">
+  <componenttype>9</componenttype>
+  <description>Third Party request triage agent</description>
+  <iscustomizable>0</iscustomizable>
+  <name>SPARTAN 3rd party triage</name>
+  <parentbotid>
+    <schemaname>copilots_header_e623f</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

@@ -1,0 +1,11 @@
+<botcomponent schemaname="copilots_header_e623f.topic.APACInfoSecTechnologyStandards_mBm2jVjgXJvbkTAZAw1Jm">
+  <componenttype>16</componenttype>
+  <description>This knowledge source provides information found in APAC InfoSec Technology Standards SharePoint.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>APAC InfoSec Technology Standards</name>
+  <parentbotid>
+    <schemaname>copilots_header_e623f</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

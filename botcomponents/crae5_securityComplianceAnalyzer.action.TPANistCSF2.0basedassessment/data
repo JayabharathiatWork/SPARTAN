@@ -1,0 +1,13 @@
+kind: TaskDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Text_20input
+    name: Text input
+
+modelDisplayName: TPA Nist CSF 2.0 based assessment
+modelDescription: TPA Nist CSF 2.0 based assessment
+action:
+  kind: InvokeAIBuilderModelTaskAction
+  aIModelId: 4add02bf-7496-4a09-8400-667be7a4bffb
+
+outputMode: All

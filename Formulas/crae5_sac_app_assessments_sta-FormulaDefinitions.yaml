@@ -1,0 +1,1 @@
+crae5_age: =If(IsBlank(crae5_completeddate),DateDiff(createdon,Now()))

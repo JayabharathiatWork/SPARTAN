@@ -1,0 +1,104 @@
+kind: AdaptiveDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: SADPath
+    description: Full path to sad file
+    shouldPromptUser: true
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: InvokeConnectorAction
+      id: invokeConnectorAction_voa9Bq
+      input:
+        binding:
+          dataset: https://bupaau.sharepoint.com/sites/TechnologySecurityAdvisoryandConsult
+          path: =Topic.SADPath
+
+      output:
+        kind: SingleVariableOutputBinding
+        variable: Topic.GetFileContentByPath
+
+      connectionReference: crae5_agent.shared_sharepointonline.72dd64d344bf4762b490b93ff2b798cf
+      connectionProperties:
+        mode: Invoker
+
+      operationId: GetFileContentByPath
+
+    - kind: InvokeAIBuilderModelAction
+      id: invokeAIBuilderModelAction_JXfmxC
+      input:
+        binding:
+          SAD: =Topic.GetFileContentByPath
+
+      output:
+        binding:
+          predictionOutput: Topic.SADData
+
+      aIModelId: 7a8bb6f7-8511-4c63-b4a0-4803d35d9d58
+
+    - kind: InvokeAIBuilderModelAction
+      id: invokeAIBuilderModelAction_4tTnkg
+      input:
+        binding:
+          SAD: =Topic.GetFileContentByPath
+
+      output:
+        binding:
+          predictionOutput: Topic.SADImage
+
+      aIModelId: fae9bbe4-26d7-4b8d-91fd-6b7c41b8e170
+
+    - kind: EndDialog
+      id: qJEIxU
+
+inputType:
+  properties:
+    SADPath:
+      displayName: SADPath
+      description: Full path to sad file
+      type: String
+
+outputType:
+  properties:
+    SADData:
+      displayName: SADData
+      type:
+        kind: Record
+        properties:
+          finishReason:
+            displayName: Finish Reason
+            order: 0
+            type: String
+
+          structuredOutput:
+            order: 2
+            type:
+              kind: Record
+              properties:
+                cleaned_text:
+                  displayName: cleaned_text
+                  order: 0
+                  type: String
+
+          text:
+            displayName: Text
+            order: 1
+            type: String
+
+    SADImage:
+      displayName: SADImage
+      type:
+        kind: Record
+        properties:
+          finishReason:
+            displayName: Finish Reason
+            order: 0
+            type: String
+
+          text:
+            displayName: Text
+            order: 1
+            type: String

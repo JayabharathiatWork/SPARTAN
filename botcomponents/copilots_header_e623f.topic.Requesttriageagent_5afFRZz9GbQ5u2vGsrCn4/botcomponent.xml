@@ -1,0 +1,11 @@
+<botcomponent schemaname="copilots_header_e623f.topic.Requesttriageagent_5afFRZz9GbQ5u2vGsrCn4">
+  <componenttype>16</componenttype>
+  <description>This knowledge source provides information found in Request triage agent SharePoint.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Request triage agent</name>
+  <parentbotid>
+    <schemaname>copilots_header_e623f</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

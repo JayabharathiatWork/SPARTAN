@@ -1,0 +1,10 @@
+<botcomponent schemaname="crae5_agent.topic.Untitled1">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>Get Sad text details for analysis</name>
+  <parentbotid>
+    <schemaname>crae5_agent</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

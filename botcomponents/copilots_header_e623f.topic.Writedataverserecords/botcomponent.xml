@@ -1,0 +1,10 @@
+<botcomponent schemaname="copilots_header_e623f.topic.Writedataverserecords">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>Write dataverse records </name>
+  <parentbotid>
+    <schemaname>copilots_header_e623f</schemaname>
+  </parentbotid>
+  <statecode>1</statecode>
+  <statuscode>2</statuscode>
+</botcomponent>

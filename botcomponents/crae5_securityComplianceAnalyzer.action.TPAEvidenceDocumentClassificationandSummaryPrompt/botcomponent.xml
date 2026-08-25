@@ -1,0 +1,10 @@
+<botcomponent schemaname="crae5_securityComplianceAnalyzer.action.TPAEvidenceDocumentClassificationandSummaryPrompt">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>TPA Evidence Document Classification and Summary Prompt</name>
+  <parentbotid>
+    <schemaname>crae5_securityComplianceAnalyzer</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

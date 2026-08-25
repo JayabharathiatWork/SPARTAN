@@ -1,0 +1,577 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_f2a6f"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_microsoftcopilotstudio": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "crae5_sharedmicrosoftcopilotstudio_9a2c2"
+        },
+        "api": {
+          "name": "shared_microsoftcopilotstudio"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_SBD_Assessment_is_created": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "crae5_spn_core_sbd_assessments",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/name": "26e95b2b-a796-f111-8075-6045bdc4ac5d:MTA"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Initialize_SBD_Document_Pointers": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "SBDDocumentPointerLines",
+                "type": "Array",
+                "value": []
+              }
+            ]
+          }
+        },
+        "List_SBD_Documents": {
+          "runAfter": {
+            "Initialize_SBD_Document_Pointers": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "crae5_spn_core_documentses",
+              "$select": "crae5_documentname,crae5_documenturl",
+              "$filter": "@concat('_crae5_corerequestid_value eq ''', triggerBody()?['_crae5_corerequestid_value'], '''')",
+              "$top": 50
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each_SBD_Document": {
+          "foreach": "@coalesce(body('List_SBD_Documents')?['value'], createArray())",
+          "actions": {
+            "Append_to_string_variable_SBD_Document_Pointers": {
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "SBDDocumentPointerLines",
+                "value": "@concat('- ', coalesce(items('Apply_to_each_SBD_Document')?['crae5_documentname'], 'Document'), ' | siteAddress: ', first(split(replace(coalesce(items('Apply_to_each_SBD_Document')?['crae5_documenturl'], ''), 'sharepoint://', ''), '|')), ' | filePath: ', last(split(replace(coalesce(items('Apply_to_each_SBD_Document')?['crae5_documenturl'], ''), 'sharepoint://', ''), '|')))"
+              }
+            }
+          },
+          "runAfter": {
+            "List_SBD_Documents": [
+              "Succeeded"
+            ]
+          },
+          "type": "Foreach"
+        },
+        "Compose_SBD_Document_Pointers": {
+          "runAfter": {
+            "Apply_to_each_SBD_Document": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@join(variables('SBDDocumentPointerLines'), '\n')"
+        },
+        "Compose_SBD_Agent_Prompt": {
+          "runAfter": {
+            "Compose_SBD_Document_Pointers": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@concat('Assess SBD. Assessment ID: ', triggerBody()?['crae5_spn_core_sbd_assessmentsid'], '. Core Request ID: ', triggerBody()?['_crae5_corerequestid_value'], '. Linked documents:\r\n', if(empty(variables('SBDDocumentPointerLines')), '- No linked documents found.', outputs('Compose_SBD_Document_Pointers')), '\r\nUse the ''Get Sad text details for analysis'' topic to process each linked document by siteAddress and filePath. Return structured JSON with sections: Executive Summary, Impacts, Solution Components, Data Governance, Risks, MITRE ATT&CK Threats.')"
+        },
+        "Execute_SBD_Assessment_Agent": {
+          "runAfter": {
+            "Compose_SBD_Agent_Prompt": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "parameters": {
+              "Copilot": "crae5_agent",
+              "body/message": "@outputs('Compose_SBD_Agent_Prompt')"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_microsoftcopilotstudio",
+              "connectionName": "shared_microsoftcopilotstudio",
+              "operationId": "ExecuteCopilotAsyncV2"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Update_Assessment_On_Agent_Failure": {
+          "runAfter": {
+            "Execute_SBD_Assessment_Agent": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "crae5_spn_core_sbd_assessmentses",
+              "recordId": "@triggerBody()?['crae5_spn_core_sbd_assessmentsid']",
+              "item/crae5_aijustification": "SBD Assessment Agent call failed or timed out. Please check flow run history and retry."
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Compose_Raw_Response": {
+          "runAfter": {
+            "Execute_SBD_Assessment_Agent": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@coalesce(outputs('Execute_SBD_Assessment_Agent')?['body/lastResponse'], '{}')"
+        },
+        "Compose_Cleaned_Response": {
+          "runAfter": {
+            "Compose_Raw_Response": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(and(greaterOrEquals(indexOf(outputs('Compose_Raw_Response'),'{'),0), greaterOrEquals(lastIndexOf(outputs('Compose_Raw_Response'),'}'),0)), substring(outputs('Compose_Raw_Response'), indexOf(outputs('Compose_Raw_Response'),'{'), add(sub(lastIndexOf(outputs('Compose_Raw_Response'),'}'), indexOf(outputs('Compose_Raw_Response'),'{')),1)), trim(replace(replace(outputs('Compose_Raw_Response'), '```json', ''), '```', '')))"
+        },
+        "Parse_Agent_JSON": {
+          "runAfter": {
+            "Compose_Cleaned_Response": [
+              "Succeeded"
+            ]
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@outputs('Compose_Cleaned_Response')",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "Executive Summary": {
+                  "type": "object"
+                },
+                "Impacts": {
+                  "type": "array"
+                },
+                "Solution Components": {
+                  "type": "array"
+                },
+                "Data Governance": {
+                  "type": "array"
+                },
+                "Risks": {
+                  "type": "array"
+                },
+                "MITRE ATT&CK Threats": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "Update_Assessment_On_Parse_Failure": {
+          "runAfter": {
+            "Parse_Agent_JSON": [
+              "Failed"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "crae5_spn_core_sbd_assessmentses",
+              "recordId": "@triggerBody()?['crae5_spn_core_sbd_assessmentsid']",
+              "item/crae5_aiassessmentsummary": "@coalesce(outputs('Compose_Raw_Response'), 'Agent response was not captured.')",
+              "item/crae5_aijustification": "Agent response could not be parsed as structured JSON. Raw response stored in AI Assessment Summary."
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Compose_Impact_Level_Map": {
+          "runAfter": {
+            "Parse_Agent_JSON": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": {
+            "Severe": 100000000,
+            "Major": 100000001,
+            "Moderate": 100000002,
+            "Minor": 100000003,
+            "Insignificant": 100000004
+          }
+        },
+        "Compose_Severity_Map": {
+          "runAfter": {
+            "Parse_Agent_JSON": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": {
+            "Critical": 100000000,
+            "High": 100000001,
+            "Medium": 100000002,
+            "Low": 100000003
+          }
+        },
+        "Compose_Likelihood_Map": {
+          "runAfter": {
+            "Parse_Agent_JSON": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": {
+            "Rare": 100000000,
+            "Unlikely": 100000001,
+            "Possible": 100000002,
+            "Likely": 100000003,
+            "Certain": 100000004
+          }
+        },
+        "Compose_Impact_Type_Map": {
+          "runAfter": {
+            "Parse_Agent_JSON": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": {
+            "Contractual": 100000000,
+            "Customer": 100000001,
+            "Financial": 100000002,
+            "Regulatory": 100000003,
+            "Reputational": 100000004
+          }
+        },
+        "Compose_Component_Type_Map": {
+          "runAfter": {
+            "Parse_Agent_JSON": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": {
+            "Solution": 100000000,
+            "Technology": 100000001
+          }
+        },
+        "Compose_Change_Type_Map": {
+          "runAfter": {
+            "Parse_Agent_JSON": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": {
+            "New": 100000000,
+            "Enhance": 100000001,
+            "Remove": 100000002
+          }
+        },
+        "Compose_Data_Classification_Map": {
+          "runAfter": {
+            "Parse_Agent_JSON": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": {
+            "Public": 100000000,
+            "Private": 100000001,
+            "Confidential": 100000002,
+            "Highly Confidential": 100000003,
+            "Not Specified": 100000004
+          }
+        },
+        "Update_Assessment_Summary": {
+          "runAfter": {
+            "Compose_Impact_Level_Map": [
+              "Succeeded"
+            ],
+            "Compose_Severity_Map": [
+              "Succeeded"
+            ],
+            "Compose_Likelihood_Map": [
+              "Succeeded"
+            ],
+            "Compose_Impact_Type_Map": [
+              "Succeeded"
+            ],
+            "Compose_Component_Type_Map": [
+              "Succeeded"
+            ],
+            "Compose_Change_Type_Map": [
+              "Succeeded"
+            ],
+            "Compose_Data_Classification_Map": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "crae5_spn_core_sbd_assessmentses",
+              "recordId": "@triggerBody()?['crae5_spn_core_sbd_assessmentsid']",
+              "item/crae5_assessmentscope": "@body('Parse_Agent_JSON')?['Executive Summary']?['Assessment_Scope']",
+              "item/crae5_summaryofsolution": "@body('Parse_Agent_JSON')?['Executive Summary']?['Summary_of_Solution']",
+              "item/crae5_overallsecurityposture": "@body('Parse_Agent_JSON')?['Executive Summary']?['Overall_Security_Posture']",
+              "item/crae5_majorrisksandthemes": "@body('Parse_Agent_JSON')?['Executive Summary']?['Major_Risks_and_Themes']",
+              "item/crae5_industryalignment": "@body('Parse_Agent_JSON')?['Executive Summary']?['Industry_Alignment']",
+              "item/crae5_aiassessmentsummary": "@coalesce(body('Parse_Agent_JSON')?['Executive Summary']?['Overall_Security_Posture'], outputs('Compose_Raw_Response'))",
+              "item/crae5_aijustification": "@body('Parse_Agent_JSON')?['Executive Summary']?['Major_Risks_and_Themes']"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each_Impacts": {
+          "foreach": "@body('Parse_Agent_JSON')?['Impacts']",
+          "actions": {
+            "Create_Impact_Record": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "crae5_spn_core_sbd_impactses",
+                  "item/crae5_impactname": "@coalesce(items('Apply_to_each_Impacts')?['Type (Contractual/Customer/Financial/Regulatory/Reputational)'], 'Impact')",
+                  "item/crae5_impacttype": "@outputs('Compose_Impact_Type_Map')?[items('Apply_to_each_Impacts')?['Type (Contractual/Customer/Financial/Regulatory/Reputational)']]",
+                  "item/crae5_description": "@items('Apply_to_each_Impacts')?['Description']",
+                  "item/crae5_impactlevel": "@outputs('Compose_Impact_Level_Map')?[items('Apply_to_each_Impacts')?['Impact (Severe/Major/Moderate/Minor/Insignificant)']]",
+                  "item/crae5_aijustification": "@concat('Type: ', items('Apply_to_each_Impacts')?['Type (Contractual/Customer/Financial/Regulatory/Reputational)'], ' | Level: ', items('Apply_to_each_Impacts')?['Impact (Severe/Major/Moderate/Minor/Insignificant)'])",
+                  "item/crae5_aiconfidence": 100000001,
+                  "item/crae5_SbdAssessmentId@odata.bind": "@concat('/crae5_spn_core_sbd_assessmentses(', triggerBody()?['crae5_spn_core_sbd_assessmentsid'], ')')"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Update_Assessment_Summary": [
+              "Succeeded"
+            ]
+          },
+          "type": "Foreach"
+        },
+        "Apply_to_each_Components": {
+          "foreach": "@body('Parse_Agent_JSON')?['Solution Components']",
+          "actions": {
+            "Create_Component_Record": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "crae5_spn_core_sbd_componentses",
+                  "item/crae5_componentname": "@coalesce(items('Apply_to_each_Components')?['Component_Name'], 'Component')",
+                  "item/crae5_domain": "@items('Apply_to_each_Components')?['Domain']",
+                  "item/crae5_componenttype": "@outputs('Compose_Component_Type_Map')?[items('Apply_to_each_Components')?['Component_Type (Solution/Technology)']]",
+                  "item/crae5_changetype": "@outputs('Compose_Change_Type_Map')?[items('Apply_to_each_Components')?['Change_Type (New/Enhance/Remove)']]",
+                  "item/crae5_description": "@items('Apply_to_each_Components')?['Description']",
+                  "item/crae5_recommendation": "@items('Apply_to_each_Components')?['Recommendation']",
+                  "item/crae5_industryalignment": "@items('Apply_to_each_Components')?['Industry_Alignment']",
+                  "item/crae5_aijustification": "@concat('Domain: ', items('Apply_to_each_Components')?['Domain'], ' | Type: ', items('Apply_to_each_Components')?['Component_Type (Solution/Technology)'])",
+                  "item/crae5_aiconfidence": 100000001,
+                  "item/crae5_SbdAssessmentId@odata.bind": "@concat('/crae5_spn_core_sbd_assessmentses(', triggerBody()?['crae5_spn_core_sbd_assessmentsid'], ')')"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Apply_to_each_Impacts": [
+              "Succeeded",
+              "Failed"
+            ]
+          },
+          "type": "Foreach"
+        },
+        "Apply_to_each_Data_Governance": {
+          "foreach": "@body('Parse_Agent_JSON')?['Data Governance']",
+          "actions": {
+            "Create_Data_Governance_Record": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "crae5_spn_core_sbd_data_governances",
+                  "item/crae5_dataelement": "@coalesce(items('Apply_to_each_Data_Governance')?['Data_Element'], 'Data Element')",
+                  "item/crae5_associatedcomponents": "@items('Apply_to_each_Data_Governance')?['Associated_Components']",
+                  "item/crae5_datatype": "@items('Apply_to_each_Data_Governance')?['Data_Type']",
+                  "item/crae5_dataclassification": "@outputs('Compose_Data_Classification_Map')?[items('Apply_to_each_Data_Governance')?['Data_Classification (Public/Private/Confidential/Highly Confidential)']]",
+                  "item/crae5_storagelocation": "@items('Apply_to_each_Data_Governance')?['Storage_Location']",
+                  "item/crae5_geolocation": "@items('Apply_to_each_Data_Governance')?['Geo_Location']",
+                  "item/crae5_impactlevel": "@outputs('Compose_Impact_Level_Map')?[items('Apply_to_each_Data_Governance')?['Impact (Severe/Major/Moderate/Minor/Insignificant)']]",
+                  "item/crae5_description": "@items('Apply_to_each_Data_Governance')?['Description']",
+                  "item/crae5_recommendation": "@items('Apply_to_each_Data_Governance')?['Recommendation']",
+                  "item/crae5_industryalignment": "@items('Apply_to_each_Data_Governance')?['Industry_Alignment']",
+                  "item/crae5_aijustification": "@concat('Classification: ', items('Apply_to_each_Data_Governance')?['Data_Classification (Public/Private/Confidential/Highly Confidential)'], ' | Impact: ', items('Apply_to_each_Data_Governance')?['Impact (Severe/Major/Moderate/Minor/Insignificant)'])",
+                  "item/crae5_aiconfidence": 100000001,
+                  "item/crae5_SbdAssessmentId@odata.bind": "@concat('/crae5_spn_core_sbd_assessmentses(', triggerBody()?['crae5_spn_core_sbd_assessmentsid'], ')')"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Apply_to_each_Components": [
+              "Succeeded",
+              "Failed"
+            ]
+          },
+          "type": "Foreach"
+        },
+        "Apply_to_each_Risks": {
+          "foreach": "@body('Parse_Agent_JSON')?['Risks']",
+          "actions": {
+            "Create_Risk_Record": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "crae5_spn_core_sbd_riskses",
+                  "item/crae5_risktitle": "@coalesce(items('Apply_to_each_Risks')?['Risk_Title'], 'Risk')",
+                  "item/crae5_associatedcomponents": "@items('Apply_to_each_Risks')?['Associated_Components']",
+                  "item/crae5_description": "@items('Apply_to_each_Risks')?['Description']",
+                  "item/crae5_impactlevel": "@outputs('Compose_Impact_Level_Map')?[items('Apply_to_each_Risks')?['Impact (Severe/Major/Moderate/Minor/Insignificant)']]",
+                  "item/crae5_impactdescription": "@items('Apply_to_each_Risks')?['Impact_Description']",
+                  "item/crae5_likelihood": "@outputs('Compose_Likelihood_Map')?[items('Apply_to_each_Risks')?['Likelihood (Rare/Unlikely/Possible/Likely/Certain)']]",
+                  "item/crae5_severity": "@outputs('Compose_Severity_Map')?[items('Apply_to_each_Risks')?['Severity (Critical/High/Medium/Low)']]",
+                  "item/crae5_recommendation": "@items('Apply_to_each_Risks')?['Recommendation']",
+                  "item/crae5_industryalignment": "@items('Apply_to_each_Risks')?['Industry_Alignment']",
+                  "item/crae5_aijustification": "@concat('Severity: ', items('Apply_to_each_Risks')?['Severity (Critical/High/Medium/Low)'], ' | Likelihood: ', items('Apply_to_each_Risks')?['Likelihood (Rare/Unlikely/Possible/Likely/Certain)'], ' | Impact: ', items('Apply_to_each_Risks')?['Impact (Severe/Major/Moderate/Minor/Insignificant)'])",
+                  "item/crae5_aiconfidence": 100000001,
+                  "item/crae5_SbdAssessmentId@odata.bind": "@concat('/crae5_spn_core_sbd_assessmentses(', triggerBody()?['crae5_spn_core_sbd_assessmentsid'], ')')"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Apply_to_each_Data_Governance": [
+              "Succeeded",
+              "Failed"
+            ]
+          },
+          "type": "Foreach"
+        },
+        "Apply_to_each_MITRE_Threats": {
+          "foreach": "@body('Parse_Agent_JSON')?['MITRE ATT&CK Threats']",
+          "actions": {
+            "Create_MITRE_Record": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "crae5_spn_core_sbd_mitre_threatses",
+                  "item/crae5_mitrename": "@coalesce(items('Apply_to_each_MITRE_Threats')?['Mitre_Name'], 'MITRE Threat')",
+                  "item/crae5_mitreid": "@items('Apply_to_each_MITRE_Threats')?['Mitre_ID']",
+                  "item/crae5_mitredomain": "@items('Apply_to_each_MITRE_Threats')?['Mitre_Domain']",
+                  "item/crae5_mitrelink": "@items('Apply_to_each_MITRE_Threats')?['Mitre_Link']",
+                  "item/crae5_associatedcomponents": "@items('Apply_to_each_MITRE_Threats')?['Associated_Components']",
+                  "item/crae5_threattype": "@items('Apply_to_each_MITRE_Threats')?['Threat_Type (Choose all that apply Internal/External/3rd Party/Physical)']",
+                  "item/crae5_description": "@items('Apply_to_each_MITRE_Threats')?['Description']",
+                  "item/crae5_severity": "@outputs('Compose_Severity_Map')?[items('Apply_to_each_MITRE_Threats')?['Severity (Critical/High/Medium/Low)']]",
+                  "item/crae5_recommendation": "@items('Apply_to_each_MITRE_Threats')?['Recommendation']",
+                  "item/crae5_industryalignment": "@items('Apply_to_each_MITRE_Threats')?['Industry_Alignment']",
+                  "item/crae5_aijustification": "@concat('MITRE ID: ', items('Apply_to_each_MITRE_Threats')?['Mitre_ID'], ' | Severity: ', items('Apply_to_each_MITRE_Threats')?['Severity (Critical/High/Medium/Low)'])",
+                  "item/crae5_aiconfidence": 100000001,
+                  "item/crae5_SbdAssessmentId@odata.bind": "@concat('/crae5_spn_core_sbd_assessmentses(', triggerBody()?['crae5_spn_core_sbd_assessmentsid'], ')')"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Apply_to_each_Risks": [
+              "Succeeded",
+              "Failed"
+            ]
+          },
+          "type": "Foreach"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

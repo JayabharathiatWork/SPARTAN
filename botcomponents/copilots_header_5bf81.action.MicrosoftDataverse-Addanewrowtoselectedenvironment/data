@@ -1,0 +1,771 @@
+kind: TaskDialog
+inputs:
+  - kind: ManualTaskInput
+    propertyName: organization
+    value: https://org204eda29.crm6.dynamics.com
+
+  - kind: ManualTaskInput
+    propertyName: entityName
+    value: crae5_spartan_powerpages_responses
+
+modelDisplayName: Add a new row to selected environment
+modelDescription: Create a new row in a table in a Power Platform environment.
+outputs:
+  - propertyName: _createdby_value
+    name: Created By (Value)
+    description: Unique identifier of the user who created the record.
+
+  - propertyName: _createdby_value@Microsoft.Dynamics.CRM.lookuplogicalname
+    name: Created By (Type)
+    description: Unique identifier of the user who created the record.
+
+  - propertyName: _createdonbehalfby_value
+    name: Created By (Delegate) (Value)
+    description: Unique identifier of the delegate user who created the record.
+
+  - propertyName: _createdonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname
+    name: Created By (Delegate) (Type)
+    description: Unique identifier of the delegate user who created the record.
+
+  - propertyName: _modifiedby_value
+    name: Modified By (Value)
+    description: Unique identifier of the user who modified the record.
+
+  - propertyName: _modifiedby_value@Microsoft.Dynamics.CRM.lookuplogicalname
+    name: Modified By (Type)
+    description: Unique identifier of the user who modified the record.
+
+  - propertyName: _modifiedonbehalfby_value
+    name: Modified By (Delegate) (Value)
+    description: Unique identifier of the delegate user who modified the record.
+
+  - propertyName: _modifiedonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname
+    name: Modified By (Delegate) (Type)
+    description: Unique identifier of the delegate user who modified the record.
+
+  - propertyName: _ownerid_value
+    name: Owner (Value)
+    description: Owner Id
+
+  - propertyName: _ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname
+    name: Owner (Type)
+    description: Owner Id
+
+  - propertyName: _owningbusinessunit_value
+    name: Owning Business Unit (Value)
+    description: Unique identifier for the business unit that owns the record
+
+  - propertyName: _owningbusinessunit_value@Microsoft.Dynamics.CRM.lookuplogicalname
+    name: Owning Business Unit (Type)
+    description: Unique identifier for the business unit that owns the record
+
+  - propertyName: _owningteam_value
+    name: Owning Team (Value)
+    description: Unique identifier for the team that owns the record.
+
+  - propertyName: _owningteam_value@Microsoft.Dynamics.CRM.lookuplogicalname
+    name: Owning Team (Type)
+    description: Unique identifier for the team that owns the record.
+
+  - propertyName: _owninguser_value
+    name: Owning User (Value)
+    description: Unique identifier for the user that owns the record.
+
+  - propertyName: _owninguser_value@Microsoft.Dynamics.CRM.lookuplogicalname
+    name: Owning User (Type)
+    description: Unique identifier for the user that owns the record.
+
+  - propertyName: @odata.id
+    name: OData Id
+    description: OData row id
+
+  - propertyName: crae5_changetype
+    name: Change Type
+    description: |-
+      For the purpose of Self-Service, is this a 'Major' or 'Minor' Change?
+
+      Examples of Major change: 
+      -- Developing or deploying a new system or service (e.g. BlueKey, PAM)
+       -- Changes to systems with system storing/access to large amounts of PII 'or' PHI data (e.g. Provider Portal, Leecare, myBupa)
+       -- API changes - changes to an existing API/ developing new API/ new endpoints
+       -- Migrating system or services to a different/new system 
+       -- Changes impacting PCI in-scope environment. 
+
+      Examples of Minor change: 
+      -- Changes related to a single-user endpoint (e.g. installing a new plugin or new software on the endpoint)
+       -- Requesting process or risk/issue exemption
+       -- Requesting website whitelisting
+       -- Third-Party security - reusing vendor for similar tier service/ data sharing with a third party using pre-approved methods (e.g. SFTP, SharePoint)
+       -- System upgrade (e.g. migrating from SP2013 to SP Online, upgrading the Oracle database server to the latest version)
+
+  - propertyName: crae5_dpiaexistingdata
+    name: DPIA Existing Data
+    description: |
+      "Does your initiative involve moving, copying, archiving or destroying non-public Bupa Data? 
+
+      e.g. (a) migrating data into a new system from a legacy application; (b) decommissioning an application holding data; (c) copying data into analytics environment; (d) standing up a new copy of a database. "
+
+  - propertyName: crae5_dpianewdata
+    name: DPIA New Data
+    description: |-
+      Does your initiative involve moving, copying, archiving or destroying non-public Bupa Data? 
+
+      e.g. (a) migrating data into a new system from a legacy application; (b) decommissioning an application holding data; (c) copying data into analytics environment; (d) standing up a new copy of a database. 
+
+  - propertyName: crae5_dpianewpurpose
+    name: DPIA New Purpose
+    description: |-
+      Does your initiative use non-public Bupa data already held by Bupa for a new activity, purpose or use case?
+
+      E.g. (a) data analytics; (b) movement of personal information into a new system; (c) marketing. 
+
+  - propertyName: crae5_id
+    name: Id
+
+  - propertyName: crae5_pci
+    name: PCI
+    description: "Does your initiative involve changing: (a) Bupa's in-scope PCI environment or; (b) a system or service that integrates with the in-scope PCI environment? "
+
+  - propertyName: crae5_shortdecription
+    name: Short Decription
+
+  - propertyName: crae5_spartan_powerpages_responseid
+    name: spartan_powerpages_response
+    description: Unique identifier for entity instances
+
+  - propertyName: crae5_thirdparty
+    name: Third Party
+    description: |-
+      Are you engaging a new or existing vendor to:
+       -- deliver a project;
+       -- execute a change; or 
+       -- deliver a business process?
+
+  - propertyName: crae5_thirdpartycategory
+    name: Third Party Category
+    description: |-
+      Does the third-party supplier/ vendor meet any of the following criteria? 
+
+       -- SaaS/Cloud-based tech vendor;
+       -- Technology Hardware & Software supplier servicing "Critical" systems (including software used within Bupa managed environment);
+       -- Managed Service Provider (includes Data Centre and Telecommunications/ISP providers);
+       -- All other companies that collect/capture/store or have access to/interact/handle/dispose of Bupa Confidential (and above) data (e.g. Consulting firms)
+
+  - propertyName: crae5_thirdpartydata
+    name: Third Party Data
+    description: Does your initiative require sharing non-public Bupa data with a third party for the first time or a change to the non-public Bupa data being shared with the vendor?
+
+  - propertyName: crae5_thirdpartydatatype
+    name: Third Party Data Type
+
+  - propertyName: crae5_thirdpartyintegration
+    name: Third Party Integration
+    description: |
+      Will the supplier (or their SaaS-based tool) integrate with Bupa's systems? 
+
+  - propertyName: crae5_thirdpartynewapp
+    name: Third Party New App
+    description: Does your initiative involve introducing a new application (from existing or new vendors) that will hold or have access to non-public Bupa data?
+
+  - propertyName: crae5_thirdpartysso
+    name: Third Party SSO
+
+  - propertyName: createdon
+    name: Created On
+    description: Date and time when the record was created.
+
+  - propertyName: importsequencenumber
+    name: Import Sequence Number
+    description: Sequence number of the import that created this record.
+
+  - propertyName: modifiedon
+    name: Modified On
+    description: Date and time when the record was modified.
+
+  - propertyName: overriddencreatedon
+    name: Record Created On
+    description: Date and time that the record was migrated.
+
+  - propertyName: statecode
+    name: Status
+    description: Status of the spartan_powerpages_response
+
+  - propertyName: statuscode
+    name: Status Reason
+    description: Reason for the status of the spartan_powerpages_response
+
+  - propertyName: timezoneruleversionnumber
+    name: Time Zone Rule Version Number
+    description: For internal use only.
+
+  - propertyName: utcconversiontimezonecode
+    name: UTC Conversion Time Zone Code
+    description: Time zone code that was in use when the record was created.
+
+  - propertyName: versionnumber
+    name: Version Number
+    description: Version Number
+
+action:
+  kind: InvokeConnectorTaskAction
+  connectionReference: copilots_header_5bf81.shared_commondataserviceforapps.shared-commondataser-d3b707f7-676c-4470-b902-4fa991690f1e
+  connectionProperties:
+    mode: Invoker
+
+  operationId: CreateRecordWithOrganization
+  dynamicInputSchema:
+    properties:
+      entityName:
+        displayName: Table name
+        description: Choose a table
+        isRequired: true
+        order: 1
+        dynamicValuesConfig:
+          capability: List
+
+        type: String
+
+      item:
+        displayName: Row Item
+        description: Row to create
+        isRequired: true
+        order: 2
+        type:
+          kind: Record
+          properties:
+            crae5_changetype:
+              displayName: Change Type
+              description: |-
+                For the purpose of Self-Service, is this a 'Major' or 'Minor' Change?
+
+                Examples of Major change: 
+                -- Developing or deploying a new system or service (e.g. BlueKey, PAM)
+                 -- Changes to systems with system storing/access to large amounts of PII 'or' PHI data (e.g. Provider Portal, Leecare, myBupa)
+                 -- API changes - changes to an existing API/ developing new API/ new endpoints
+                 -- Migrating system or services to a different/new system 
+                 -- Changes impacting PCI in-scope environment. 
+
+                Examples of Minor change: 
+                -- Changes related to a single-user endpoint (e.g. installing a new plugin or new software on the endpoint)
+                 -- Requesting process or risk/issue exemption
+                 -- Requesting website whitelisting
+                 -- Third-Party security - reusing vendor for similar tier service/ data sharing with a third party using pre-approved methods (e.g. SFTP, SharePoint)
+                 -- System upgrade (e.g. migrating from SP2013 to SP Online, upgrading the Oracle database server to the latest version)
+              visibility: Advanced
+              order: 0
+              dynamicValuesConfig:
+                capability: List
+
+              type: Number
+
+            crae5_dpiaexistingdata:
+              displayName: DPIA Existing Data
+              description: |
+                "Does your initiative involve moving, copying, archiving or destroying non-public Bupa Data? 
+
+                e.g. (a) migrating data into a new system from a legacy application; (b) decommissioning an application holding data; (c) copying data into analytics environment; (d) standing up a new copy of a database. "
+              visibility: Advanced
+              order: 1
+              type: Boolean
+
+            crae5_dpianewdata:
+              displayName: DPIA New Data
+              description: |-
+                Does your initiative involve moving, copying, archiving or destroying non-public Bupa Data? 
+
+                e.g. (a) migrating data into a new system from a legacy application; (b) decommissioning an application holding data; (c) copying data into analytics environment; (d) standing up a new copy of a database. 
+              visibility: Advanced
+              order: 2
+              type: Boolean
+
+            crae5_dpianewpurpose:
+              displayName: DPIA New Purpose
+              description: |-
+                Does your initiative use non-public Bupa data already held by Bupa for a new activity, purpose or use case?
+
+                E.g. (a) data analytics; (b) movement of personal information into a new system; (c) marketing. 
+              visibility: Advanced
+              order: 3
+              type: Boolean
+
+            crae5_id:
+              displayName: Id
+              isRequired: true
+              order: 4
+              type: String
+
+            crae5_pci:
+              displayName: PCI
+              description: "Does your initiative involve changing: (a) Bupa's in-scope PCI environment or; (b) a system or service that integrates with the in-scope PCI environment? "
+              visibility: Advanced
+              order: 7
+              type: Boolean
+
+            crae5_shortdecription:
+              displayName: Short Decription
+              visibility: Advanced
+              order: 9
+              type: String
+
+            crae5_spartan_powerpages_responseid:
+              displayName: spartan_powerpages_response
+              description: Unique identifier for entity instances
+              visibility: Advanced
+              order: 10
+              type: String
+
+            crae5_thirdparty:
+              displayName: Third Party
+              description: |-
+                Are you engaging a new or existing vendor to:
+                 -- deliver a project;
+                 -- execute a change; or 
+                 -- deliver a business process?
+              visibility: Advanced
+              order: 12
+              type: Boolean
+
+            crae5_thirdpartycategory:
+              displayName: Third Party Category
+              description: |-
+                Does the third-party supplier/ vendor meet any of the following criteria? 
+
+                 -- SaaS/Cloud-based tech vendor;
+                 -- Technology Hardware & Software supplier servicing "Critical" systems (including software used within Bupa managed environment);
+                 -- Managed Service Provider (includes Data Centre and Telecommunications/ISP providers);
+                 -- All other companies that collect/capture/store or have access to/interact/handle/dispose of Bupa Confidential (and above) data (e.g. Consulting firms)
+              visibility: Advanced
+              order: 13
+              type: Boolean
+
+            crae5_thirdpartydata:
+              displayName: Third Party Data
+              description: Does your initiative require sharing non-public Bupa data with a third party for the first time or a change to the non-public Bupa data being shared with the vendor?
+              visibility: Advanced
+              order: 14
+              type: Boolean
+
+            crae5_thirdpartydatatype:
+              displayName: Third Party Data Type
+              visibility: Advanced
+              order: 15
+              dynamicValuesConfig:
+                capability: List
+
+              type: Number
+
+            crae5_thirdpartyintegration:
+              displayName: Third Party Integration
+              description: |
+                Will the supplier (or their SaaS-based tool) integrate with Bupa's systems? 
+              visibility: Advanced
+              order: 16
+              type: Boolean
+
+            crae5_thirdpartynewapp:
+              displayName: Third Party New App
+              description: Does your initiative involve introducing a new application (from existing or new vendors) that will hold or have access to non-public Bupa data?
+              visibility: Advanced
+              order: 17
+              type: Boolean
+
+            crae5_thirdpartysso:
+              displayName: Third Party SSO
+              visibility: Advanced
+              order: 18
+              type: Boolean
+
+            importsequencenumber:
+              displayName: Import Sequence Number
+              description: Sequence number of the import that created this record.
+              visibility: Advanced
+              order: 5
+              type: Number
+
+            overriddencreatedon:
+              displayName: Record Created On
+              description: Date and time that the record was migrated.
+              visibility: Advanced
+              order: 8
+              type: DateTime
+
+            ownerid@odata.bind:
+              displayName: Owner (Owners)
+              description: Owner Id
+              visibility: Advanced
+              order: 6
+              type: String
+
+            statuscode:
+              displayName: Status Reason
+              description: Reason for the status of the spartan_powerpages_response
+              visibility: Advanced
+              order: 11
+              dynamicValuesConfig:
+                capability: List
+
+              type: Number
+
+            timezoneruleversionnumber:
+              displayName: Time Zone Rule Version Number
+              description: For internal use only.
+              visibility: Advanced
+              order: 19
+              type: Number
+
+            utcconversiontimezonecode:
+              displayName: UTC Conversion Time Zone Code
+              description: Time zone code that was in use when the record was created.
+              visibility: Advanced
+              order: 20
+              type: Number
+
+      organization:
+        displayName: Environment
+        description: Choose an environment
+        isRequired: true
+        order: 0
+        dynamicValuesConfig:
+          capability: List
+
+        type: String
+
+      x-ms-odata-metadata-full:
+        displayName: Return Full Metadata
+        description: The header parameter to customer to opt-in returning full odata metadata in response.
+        visibility: Advanced
+        order: 3
+        type: Boolean
+
+  dynamicOutputSchema:
+    kind: Record
+    properties:
+      _createdby_value:
+        displayName: Created By (Value)
+        description: Unique identifier of the user who created the record.
+        visibility: Advanced
+        order: 4
+        type: String
+
+      _createdby_value@Microsoft.Dynamics.CRM.lookuplogicalname:
+        displayName: Created By (Type)
+        description: Unique identifier of the user who created the record.
+        visibility: Advanced
+        order: 3
+        type: String
+
+      _createdonbehalfby_value:
+        displayName: Created By (Delegate) (Value)
+        description: Unique identifier of the delegate user who created the record.
+        visibility: Advanced
+        order: 2
+        type: String
+
+      _createdonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname:
+        displayName: Created By (Delegate) (Type)
+        description: Unique identifier of the delegate user who created the record.
+        visibility: Advanced
+        order: 1
+        type: String
+
+      _modifiedby_value:
+        displayName: Modified By (Value)
+        description: Unique identifier of the user who modified the record.
+        visibility: Advanced
+        order: 14
+        type: String
+
+      _modifiedby_value@Microsoft.Dynamics.CRM.lookuplogicalname:
+        displayName: Modified By (Type)
+        description: Unique identifier of the user who modified the record.
+        visibility: Advanced
+        order: 13
+        type: String
+
+      _modifiedonbehalfby_value:
+        displayName: Modified By (Delegate) (Value)
+        description: Unique identifier of the delegate user who modified the record.
+        visibility: Advanced
+        order: 12
+        type: String
+
+      _modifiedonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname:
+        displayName: Modified By (Delegate) (Type)
+        description: Unique identifier of the delegate user who modified the record.
+        visibility: Advanced
+        order: 11
+        type: String
+
+      _ownerid_value:
+        displayName: Owner (Value)
+        description: Owner Id
+        visibility: Advanced
+        order: 18
+        type: String
+
+      _ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname:
+        displayName: Owner (Type)
+        description: Owner Id
+        visibility: Advanced
+        order: 17
+        type: String
+
+      _owningbusinessunit_value:
+        displayName: Owning Business Unit (Value)
+        description: Unique identifier for the business unit that owns the record
+        visibility: Advanced
+        order: 20
+        type: String
+
+      _owningbusinessunit_value@Microsoft.Dynamics.CRM.lookuplogicalname:
+        displayName: Owning Business Unit (Type)
+        description: Unique identifier for the business unit that owns the record
+        visibility: Advanced
+        order: 19
+        type: String
+
+      _owningteam_value:
+        displayName: Owning Team (Value)
+        description: Unique identifier for the team that owns the record.
+        visibility: Advanced
+        order: 22
+        type: String
+
+      _owningteam_value@Microsoft.Dynamics.CRM.lookuplogicalname:
+        displayName: Owning Team (Type)
+        description: Unique identifier for the team that owns the record.
+        visibility: Advanced
+        order: 21
+        type: String
+
+      _owninguser_value:
+        displayName: Owning User (Value)
+        description: Unique identifier for the user that owns the record.
+        visibility: Advanced
+        order: 24
+        type: String
+
+      _owninguser_value@Microsoft.Dynamics.CRM.lookuplogicalname:
+        displayName: Owning User (Type)
+        description: Unique identifier for the user that owns the record.
+        visibility: Advanced
+        order: 23
+        type: String
+
+      @odata.id:
+        displayName: OData Id
+        description: OData row id
+        order: 16
+        type: String
+
+      crae5_changetype:
+        displayName: Change Type
+        description: |-
+          For the purpose of Self-Service, is this a 'Major' or 'Minor' Change?
+
+          Examples of Major change: 
+          -- Developing or deploying a new system or service (e.g. BlueKey, PAM)
+           -- Changes to systems with system storing/access to large amounts of PII 'or' PHI data (e.g. Provider Portal, Leecare, myBupa)
+           -- API changes - changes to an existing API/ developing new API/ new endpoints
+           -- Migrating system or services to a different/new system 
+           -- Changes impacting PCI in-scope environment. 
+
+          Examples of Minor change: 
+          -- Changes related to a single-user endpoint (e.g. installing a new plugin or new software on the endpoint)
+           -- Requesting process or risk/issue exemption
+           -- Requesting website whitelisting
+           -- Third-Party security - reusing vendor for similar tier service/ data sharing with a third party using pre-approved methods (e.g. SFTP, SharePoint)
+           -- System upgrade (e.g. migrating from SP2013 to SP Online, upgrading the Oracle database server to the latest version)
+        visibility: Advanced
+        order: 0
+        dynamicValuesConfig:
+          capability: List
+
+        type: Number
+
+      crae5_dpiaexistingdata:
+        displayName: DPIA Existing Data
+        description: |
+          "Does your initiative involve moving, copying, archiving or destroying non-public Bupa Data? 
+
+          e.g. (a) migrating data into a new system from a legacy application; (b) decommissioning an application holding data; (c) copying data into analytics environment; (d) standing up a new copy of a database. "
+        visibility: Advanced
+        order: 6
+        type: Boolean
+
+      crae5_dpianewdata:
+        displayName: DPIA New Data
+        description: |-
+          Does your initiative involve moving, copying, archiving or destroying non-public Bupa Data? 
+
+          e.g. (a) migrating data into a new system from a legacy application; (b) decommissioning an application holding data; (c) copying data into analytics environment; (d) standing up a new copy of a database. 
+        visibility: Advanced
+        order: 7
+        type: Boolean
+
+      crae5_dpianewpurpose:
+        displayName: DPIA New Purpose
+        description: |-
+          Does your initiative use non-public Bupa data already held by Bupa for a new activity, purpose or use case?
+
+          E.g. (a) data analytics; (b) movement of personal information into a new system; (c) marketing. 
+        visibility: Advanced
+        order: 8
+        type: Boolean
+
+      crae5_id:
+        displayName: Id
+        order: 9
+        type: String
+
+      crae5_pci:
+        displayName: PCI
+        description: "Does your initiative involve changing: (a) Bupa's in-scope PCI environment or; (b) a system or service that integrates with the in-scope PCI environment? "
+        visibility: Advanced
+        order: 25
+        type: Boolean
+
+      crae5_shortdecription:
+        displayName: Short Decription
+        visibility: Advanced
+        order: 27
+        type: String
+
+      crae5_spartan_powerpages_responseid:
+        displayName: spartan_powerpages_response
+        description: Unique identifier for entity instances
+        visibility: Advanced
+        order: 28
+        type: String
+
+      crae5_thirdparty:
+        displayName: Third Party
+        description: |-
+          Are you engaging a new or existing vendor to:
+           -- deliver a project;
+           -- execute a change; or 
+           -- deliver a business process?
+        visibility: Advanced
+        order: 31
+        type: Boolean
+
+      crae5_thirdpartycategory:
+        displayName: Third Party Category
+        description: |-
+          Does the third-party supplier/ vendor meet any of the following criteria? 
+
+           -- SaaS/Cloud-based tech vendor;
+           -- Technology Hardware & Software supplier servicing "Critical" systems (including software used within Bupa managed environment);
+           -- Managed Service Provider (includes Data Centre and Telecommunications/ISP providers);
+           -- All other companies that collect/capture/store or have access to/interact/handle/dispose of Bupa Confidential (and above) data (e.g. Consulting firms)
+        visibility: Advanced
+        order: 32
+        type: Boolean
+
+      crae5_thirdpartydata:
+        displayName: Third Party Data
+        description: Does your initiative require sharing non-public Bupa data with a third party for the first time or a change to the non-public Bupa data being shared with the vendor?
+        visibility: Advanced
+        order: 33
+        type: Boolean
+
+      crae5_thirdpartydatatype:
+        displayName: Third Party Data Type
+        visibility: Advanced
+        order: 34
+        dynamicValuesConfig:
+          capability: List
+
+        type: Number
+
+      crae5_thirdpartyintegration:
+        displayName: Third Party Integration
+        description: |
+          Will the supplier (or their SaaS-based tool) integrate with Bupa's systems? 
+        visibility: Advanced
+        order: 35
+        type: Boolean
+
+      crae5_thirdpartynewapp:
+        displayName: Third Party New App
+        description: Does your initiative involve introducing a new application (from existing or new vendors) that will hold or have access to non-public Bupa data?
+        visibility: Advanced
+        order: 36
+        type: Boolean
+
+      crae5_thirdpartysso:
+        displayName: Third Party SSO
+        visibility: Advanced
+        order: 37
+        type: Boolean
+
+      createdon:
+        displayName: Created On
+        description: Date and time when the record was created.
+        visibility: Advanced
+        order: 5
+        type: DateTime
+
+      importsequencenumber:
+        displayName: Import Sequence Number
+        description: Sequence number of the import that created this record.
+        visibility: Advanced
+        order: 10
+        type: Number
+
+      modifiedon:
+        displayName: Modified On
+        description: Date and time when the record was modified.
+        visibility: Advanced
+        order: 15
+        type: DateTime
+
+      overriddencreatedon:
+        displayName: Record Created On
+        description: Date and time that the record was migrated.
+        visibility: Advanced
+        order: 26
+        type: DateTime
+
+      statecode:
+        displayName: Status
+        description: Status of the spartan_powerpages_response
+        visibility: Advanced
+        order: 29
+        dynamicValuesConfig:
+          capability: List
+
+        type: Number
+
+      statuscode:
+        displayName: Status Reason
+        description: Reason for the status of the spartan_powerpages_response
+        visibility: Advanced
+        order: 30
+        dynamicValuesConfig:
+          capability: List
+
+        type: Number
+
+      timezoneruleversionnumber:
+        displayName: Time Zone Rule Version Number
+        description: For internal use only.
+        visibility: Advanced
+        order: 38
+        type: Number
+
+      utcconversiontimezonecode:
+        displayName: UTC Conversion Time Zone Code
+        description: Time zone code that was in use when the record was created.
+        visibility: Advanced
+        order: 39
+        type: Number
+
+      versionnumber:
+        displayName: Version Number
+        description: Version Number
+        visibility: Advanced
+        order: 40
+        type: Number
+
+outputMode: All

@@ -1,0 +1,13 @@
+kind: TaskDialog
+modelDisplayName: DataverseUpGuardTool
+modelDescription: Provides Remote MCP Server access to Dataverse
+action:
+  kind: InvokeExternalAgentTaskAction
+  connectionReference: copilots_header_2c1c6.shared_commondataserviceforapps.shared-commondataser-d3b707f7-676c-4470-b902-4fa991690f1e
+  connectionProperties:
+    usageDescription: This tool is used to check if the 3rd party/vendor/supplier using name /domain
+    mode: Invoker
+
+  operationDetails:
+    kind: ModelContextProtocolMetadata
+    operationId: InvokeMCP

@@ -1,0 +1,24 @@
+kind: TaskDialog
+inputs:
+  - kind: ManualTaskInput
+    propertyName: dataset
+    value: https://bupaau.sharepoint.com/sites/TechnologySecurityAdvisoryandConsult
+
+  - kind: ManualTaskInput
+    propertyName: id
+    value: =Last(Split(System.LastMessage.Text,":")).Value
+
+modelDisplayName: "GetSADFromSharePoint "
+modelDescription: Gets SAD file contents using the file identifier.
+outputs:
+  - propertyName: Response
+
+action:
+  kind: InvokeConnectorTaskAction
+  connectionReference: crae5_agent.shared_sharepointonline.72dd64d344bf4762b490b93ff2b798cf
+  connectionProperties:
+    mode: Invoker
+
+  operationId: GetFileContent
+
+outputMode: All

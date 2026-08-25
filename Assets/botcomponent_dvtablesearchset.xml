@@ -1,0 +1,11 @@
+<botcomponent_dvtablesearchset>
+  <botcomponent_dvtablesearch botcomponentid.schemaname="copilots_header_5bf81.topic.sac_app_assessments_tpa_oUHuhjDLeCLqnkjYjWT5M" dvtablesearchid.dvtablesearchid="a6efa3e0-8703-41a8-ab8c-8093b5142cf1">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_dvtablesearch>
+  <botcomponent_dvtablesearch botcomponentid.schemaname="copilots_header_5bf81.topic.sac_app_upguard_data_3k6sigAVB3hziDh5loJDk" dvtablesearchid.dvtablesearchid="96639fd7-7754-426f-a121-692d52ccd000">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_dvtablesearch>
+  <botcomponent_dvtablesearch botcomponentid.schemaname="copilots_header_e623f.topic.JustinFuidge_Pz6ejy_6U1DcKiyM0S84c" dvtablesearchid.dvtablesearchid="10ee9efa-424a-4ce5-8d3a-40df3bb4587c">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_dvtablesearch>
+</botcomponent_dvtablesearchset>

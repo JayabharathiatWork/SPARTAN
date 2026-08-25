@@ -1,0 +1,11 @@
+<botcomponent schemaname="crae5_Spartacus.topic.PoliciesandSupportingDocumentation_ceXV2ppFivGeztlK13Nam">
+  <componenttype>16</componenttype>
+  <description>This knowledge source provides information found in Policies and Supporting Documentation</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Policies and Supporting Documentation</name>
+  <parentbotid>
+    <schemaname>crae5_Spartacus</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

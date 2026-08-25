@@ -1,0 +1,217 @@
+{
+  "properties": {
+    "connectionReferences": {},
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "primary_domain",
+                  "type": "string",
+                  "description": "Vendor primary domain to list UpGuard questionnaires for (e.g. vendor.com)",
+                  "x-ms-dynamically-added": true,
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Compose_PrimaryDomain": {
+          "runAfter": {},
+          "type": "Compose",
+          "inputs": "@{trim(coalesce(triggerBody()?['text'], ''))}"
+        },
+        "Condition_PrimaryDomainProvided": {
+          "type": "If",
+          "runAfter": {
+            "Compose_PrimaryDomain": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Compose_PrimaryDomain')",
+                    ""
+                  ]
+                }
+              }
+            ]
+          },
+          "actions": {
+            "HTTP_GetVendorQuestionnaires": {
+              "type": "Http",
+              "inputs": {
+                "uri": "@{concat('https://au.cyber-risk.upguard.com/api/public/experimental/vendor/questionnaires/v2?vendor_primary_hostname=', uriComponent(outputs('Compose_PrimaryDomain')), '&exclude_archived=true')}",
+                "method": "GET",
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "b18f8f46-74d5-4d61-a50d-835bb01bd5a1"
+                }
+              }
+            },
+            "Compose_Questionnaires": {
+              "runAfter": {
+                "HTTP_GetVendorQuestionnaires": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@coalesce(body('HTTP_GetVendorQuestionnaires')?['questionnaires'], createArray())"
+            },
+            "Compose_Success": {
+              "runAfter": {
+                "Compose_Questionnaires": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": {
+                "status": "success",
+                "primary_domain": "@{outputs('Compose_PrimaryDomain')}",
+                "count": "@length(outputs('Compose_Questionnaires'))",
+                "questionnaires": "@outputs('Compose_Questionnaires')"
+              }
+            },
+            "Response_Success": {
+              "runAfter": {
+                "Compose_Success": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Response",
+              "kind": "Http",
+              "inputs": {
+                "statusCode": 200,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": "@outputs('Compose_Success')",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "primary_domain": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "questionnaires": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "sent_at": {
+                            "type": "string"
+                          },
+                          "returned_at": {
+                            "type": "string"
+                          },
+                          "due_date": {
+                            "type": "string"
+                          },
+                          "archived": {
+                            "type": "boolean"
+                          },
+                          "in_remediation": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Compose_HttpFailure": {
+              "runAfter": {
+                "HTTP_GetVendorQuestionnaires": [
+                  "Failed",
+                  "TimedOut"
+                ]
+              },
+              "type": "Compose",
+              "inputs": {
+                "status": "failed",
+                "error_code": "UpGuardQuestionnairesCallFailed",
+                "primary_domain": "@{outputs('Compose_PrimaryDomain')}",
+                "message": "UpGuard get vendor questionnaires API call failed. Inspect flow run history for request/response details."
+              }
+            },
+            "Terminate_HttpFailure": {
+              "runAfter": {
+                "Compose_HttpFailure": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "UpGuardQuestionnairesCallFailed",
+                  "message": "UpGuard get vendor questionnaires API call failed. Inspect flow run history for request/response details."
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Terminate_MissingPrimaryDomain": {
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Failed",
+                  "runError": {
+                    "code": "MissingPrimaryDomain",
+                    "message": "Input 'primary_domain' is required and cannot be blank."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,10 @@
+<botcomponent schemaname="crae5_Spartacus.gpt.default">
+  <componenttype>15</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>Spartacus</name>
+  <parentbotid>
+    <schemaname>crae5_Spartacus</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>
